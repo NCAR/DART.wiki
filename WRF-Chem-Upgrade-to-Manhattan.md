@@ -178,4 +178,132 @@ Note that doing so may require edits to other parts of the run script, e.g. name
 ## 5. Check results
 * Located in $SCRATCH_DIR/real_PANDA_RETR_VARLOC_RELEASE_TEST
 
+---
 
+# Summary of Changes
+Since the file layout of the SVN wrf-chem.r13172 tag is very different than
+the layout under Manhattan, it is difficult to determine what files have meaningfully changed,
+which ones are new, which ones are renamed, etc.
+Here is a list of files that have changed between wrf-chem.r13172 (Lanai)
+and final_wrfchem_upgrade (Manhattan).
+
+
+## WRF-Chem Model:
+Directory wrf_chem was initiated by making a copy of the Manhattan wrf directory.
+Files/directories found only in the Lanai-WRF-Chem were copied into the new wrf_chem.
+Changes to existing files were ported into Manhattan-WRF base versions
+(e.g. adding chem fields to model_mod.f90).
+Modifications were made where necessary to make things Manhattan-compliant(e.g. directory structures for paths and mkmf’s).
+
+## models/wrf_chem
+
+<table>
+<tr><th> Filename                      </th><th> Version / Mods / Notes </td></tr>
+<tr><td> Distrib_phb_mod.f90           </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> Distributed_phb_model_mod.f90 </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> model_mod.f90                 </td><td> Added WRF-Chem content to Manhattan-WRF version </td></tr>
+<tr><td> model_mod.html                </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> model_mod.nml                 </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> model_mod_vorticity.f90       </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> module_map_utils.f90          </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> module_map_utils-wrf3.0.f90   </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> README                        </td><td> Lanai-WRF-Chem version </td></tr>
+<tr><td> README_WRF-Chem_DART_BUILD_RUN_INSTRUCTIONS </td>
+    <td>Lanai-WRF-Chem version w/ modifications for new procedures and typos </td></tr>
+<tr><td> select.f90                    </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> stitch_post.sh                </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> stitch_prior.sh               </td><td> Manhattan-WRF version  </td></tr>
+<tr><td> variable_localization.tx      </td><td> New feature added to Manhattan-wrf_chem version </td></tr>
+<tr><td> wrf_state_variables_table     </td><td> Manhattan-WRF version  </td></tr>
+</table>
+
+<table>
+<tr><th> Directory               </th><th> Version / Mods / Notes </th></tr>
+<tr><td> hybrid_scripts          </td>
+    <td> Lanai-WRF-Chem version w/ mods: modify namelist scripts to use correct Manhattan path structure (airnow, iasi, mopitt, ncep_ascii, panda) </td></tr>
+<tr><td> namelist_scripts/DART   </td>
+    <td> Lanai-WRF-Chem version w/ mods: modify/add to be Manhattan compliant; add obs_impact_tool_nml, quality_control_nml, state_vector_io_nml; modify ensemble_manager, model_nml,perfect_model_obs_nml, filter_nml </td></tr>
+<tr><td> namelist                </td><td> Manhattan-WRF version; not used/tested </td></tr>
+<tr><td> regression              </td><td> Manhattan-WRF version; not used/tested </td></tr>
+<tr><td> experiments             </td><td> Manhattan-WRF version; not used/tested </td></tr>
+<tr><td> matlab                  </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> run_diagnostics         </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> run_diagnostics_OMI     </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> run_frappe_diagnostics  </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> run_matlab_scripts      </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> shell_scripts           </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> WRF_BC                  </td><td> Manhattan-WRF version; not used/tested </td></tr>
+<tr><td> WRFCHEM_BUG_FIXES       </td><td> Lanai-WRF-Chem version; not used/tested </td></tr>
+<tr><td> PERTURB                 </td><td> Manhattan-WRF version; not used/tested </td></tr>
+<tr><td> WRF_DART_utilities      </td>
+    <td> Manhattan-WRF versions w/ mods: Add chem fields to wrf_dart_obs_preprocess; added extra source files from Lanai-WRF-Chem but aren’t used. (e.g. wrf_chem_dart_obs_preprocess not used, the regular wrf version is used/built in the work dir); wrf_to_dart and dart_to_wrf were not copied over, but do have chem mods for transforms although not used in tutorial. </td></tr>
+<tr><td> run_scripts* <br />
+* See info an end of section titled “RUN_SCRIPT MODS” for more detail regarding scripts</td>
+    <td> Lanai-WRF-Chem version w/ mods:
+Subdirectory RUN_REAL/FINAL_TEST_SCRIPTS houses the top level script for tutorial
+RUN_REAL/* contains various source codes and exes (when built) that system use. Tutorial may use: RUN_EMISS_INV, RUN_WES_COLDENS, RUN_MEGAN_BIO, RUN_FINN_FIRE, RUN_PERT_CHEM, RUN_BAND_DEPTH, RUN_TIME_INTERP </td></tr>
+<tr><td> work </td>
+    <td> Control_impact_runtime.table New feature added to Manhattan-wrf_chem version <br />
+mkmf_* Added new file for chem tools (obs_impact_tools, compar_states). Modified paths to be Manhattan compliant <br />
+paths_* Added new file for chem tools (obs_impact_tools, compar_states) Modified paths to be Manhattan compliant</td></tr>
+<tr><td>input.nml </td>
+    <td> Lanai-WRF-Chem version w/ mods: Added/modified sections and entries to be Manhattan compliant</td></tr>
+</table>
+
+
+
+### observations/forward_operators
+
+<table>
+<tr><th> File                              </th><th> Mods / Notes </th></tr>
+<tr><td> obs_def_IASI_CO_mod.f90           </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_IASI_O3_partition_mod.f90 </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_IASI_O3_mod.f90           </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_PANDA_OBS_mod.f90         </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_AIRNOW_OBS_mod.f90        </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_OMI_NO2_mod.f90           </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_MOPITT_CO_mod.f90         </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> Obs_def_tec_mod.f90               </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> Obs_def_monitor_mod.f90           </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_MODIS_AOD_mod.f90         </td>
+    <td> New file, Manhattan compliant (state_handle, ens_size, etc), modified mkmf and path files to reflect Manhattan structure </td></tr>
+<tr><td> obs_def_gps_mod.f90               </td>
+    <td> Modified Manhattan-WRF version to include add electron density </td></tr>
+</table>
+
+### observations/obs_converters
+
+<table>
+<tr><th> File / Directory </th><th> Mods / Notes </th></tr>
+<tr><td> buildall.csh     </td><td> New file, builds WRF-chem obs_converters </td></tr>
+<tr><td> MOPITT_CO/       </td><td> New directory, modified source files to be manhattan compliant if necessary, modified mkmf and path files to reflect Manhattan structures </td></tr>
+<tr><td> AIRNOW/          </td><td> New directory, modified source files to be manhattan compliant if necessary, modified mkmf and path files to reflect Manhattan structures </td></tr>
+<tr><td> IASI_CO/         </td><td> New directory, modified source files to be manhattan compliant if necessary, modified mkmf and path files to reflect Manhattan structures </td></tr>
+<tr><td> IASI_O3/         </td><td> New directory, modified source files to be manhattan compliant if necessary, modified mkmf and path files to reflect Manhattan structures </td></tr>
+<tr><td> PANDA/           </td><td> New directory, modified source files to be manhattan compliant if necessary, modified mkmf and path files to reflect Manhattan structures </td></tr>
+<tr><td> MODIS            </td><td> Manhattan-WRF versions w/ mods: Added scripts/source, not vetted, not used in tutorial </td></tr>
+</table>
+
+## RUN_SCRIPT MODS
+
+The run script real_time_PANDA_RETR_RELEASE_TEST_NCAR_MANHATTAN.ksh drives the entire tutorial.
+Dates, configuration settings, etc. are set there, and this script calls a series of subscripts
+to run the entire tutorial. It was created from the original real_time_PANDA_RETR_RELEASE_TEST_CU.ksh
+script and modified to include job submissions for NCAR’s Cheyenne, and to be Manhattan compliant
+(e.g. paths reflect Manhattan directory structure, wrf_to_dart and dart_to_wrf sections removed).
+
+It should be noted that there is an original NCAR script called real_time_PANDA_RETR_RELEASE_TEST_NCAR.ksh,
+but some of the settings in this script differed from the CU version. Since Arthur’s instructions
+were to use the CU script as a baseline, and the settings seem to reflect the purpose of his tutorial,
+the CU script was used at the baseline.  It may be worth further exploring these differences between
+NCAR and CU versions in more detail in the future, or making sure the appropriate configuration
+is being set (would require input from Arthur).
