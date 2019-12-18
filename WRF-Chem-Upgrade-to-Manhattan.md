@@ -53,7 +53,7 @@ Checkout DART/WRF-Chem branch "**__final_wrfchem_upgrade__**" from Github repo
 * Configure and Compile
     ```
     >> ./configure
-        [Option 24 (intel, dmpar, sgi mpt)]
+         [Option 24 (intel, dmpar, sgi mpt)]
     >> ./compile  em_real  >&  compile.log
          [Look for executables for successful build]
     ```
@@ -62,14 +62,14 @@ Checkout DART/WRF-Chem branch "**__final_wrfchem_upgrade__**" from Github repo
 [See WRFDA documentation for assistance](https://www2.mmm.ucar.edu/wrf/users/wrfda/)
 
 ### Build WPS 
-	[See WRF/WPS documentation for assistance](https://www2.mmm.ucar.edu/wrf/users/)
+[See WRF/WPS documentation for assistance](https://www2.mmm.ucar.edu/wrf/users/)
 
 ### WPS_GEOG (WPS Static dataset)
     * Link from “wrfhelp” on Cheyenne to location where all of the codes are built.  
-    ```
-    >> ln  -s  /glade/u/home/wrfhelp/WPS_GEOG/  GEOG_DATA
-    ```
+        ```
+        >> ln  -s  /glade/u/home/wrfhelp/WPS_GEOG/  GEOG_DATA
         [Tutorial script by default expects directory name “GEOG_DATA”, but can change this in the script if you want.]
+        ```
 
 ### Build DART/wrf_chem
 ** Make sure MKL libraries are loaded [module load mkl]
@@ -97,3 +97,57 @@ Checkout DART/WRF-Chem branch "**__final_wrfchem_upgrade__**" from Github repo
     >> cd  $DART_DIR/models/wrf_chem/run_scripts/
     >> ./buildall.csh  >&  build.log &
     ```
+
+## 3. Get Test data from Globus
+
+* Login to https://www.globusid.org/
+* Search for Endpoint “WRF/CHEM test data files”
+* Download data files (includes test input data for the tutorial, and sample output data for the tutorial to compare results)
+
+
+## 4. Run DART/WRF-Chem Tutorial
+
+* Modify System Job Scripts
+    ```
+    >>  cd  $DART_DIR/models/wrf_chem/hybrid_scripts
+    [Edit] da_run_hold*.ksh
+    ```
+
+* Modify Configuration and Runtime settings in top-level script
+    ```
+    >>  cd  $DART_DIR/models/wrf_chem/run_scripts/RUN_REAL_TIME/FINAL_TEST_SCRIPTS
+    ```
+
+* Edit real_time_PANDA_RETR_RELEASE_TEST_NCAR_MANHATTAN.ksh
+
+    Important path environment variables to set in run script:
+    ```
+    # CODE VERSIONS (directory name only, not path):
+    WPS_VER = Name of build WPS code directory
+    WPS_GEOG_VER= Name of GEOG_DATA directory
+    WRFDA_VER=Name of build WRFDA code directory
+    WRF_VER=Name of build WRF code directory
+    WRFCHEM_VER=Name of build WRF-Chem code directory
+    DART_VER=Name of build DART code directory
+
+    # ROOT DIRECTORIES:
+    SCRATCH_DIR = directory for running tutorial 
+    WORK_DIR = top level directory where all of the source codes reside
+    INPUT_DATA_DIR= directory where input data for tutorial was placed and unpacked. 
+
+    Important settings for initial cycle (2014072418) in script:
+
+    INITIAL_DATE=2014072418
+    FIRST_FILTER_DATE=2014072500
+    FIRST_DART_INFLATE_DATE=2014072500
+    FIRST_EMISS_INV_DATE=2014072500
+
+    # START CYCLE DATE-TIME:
+    CYCLE_STR_DATE=2014072418
+
+    # END CYCLE DATE-TIME:
+    CYCLE_END_DATE=2014072418
+    ```
+
+
+<left off here> more coming
