@@ -5,7 +5,7 @@
 1. [Obtaining the codes](#1-obtain-required-code-and-datasets-for-tutorial)
 2. [Build the Required Code (#2-build all in same top-level directory location]()
 3. [Get Test data from Globus](#3-get-test-data-from-globus)
-4. [Run DART/WRF-Chem Tutorial](#4-run-dart/wrf-chem-tutorial)
+4. [Run DART/WRF-Chem Tutorial](#4-run-dartwrf-chem-tutorial)
 5. [Check results](#5-check-results)
 
 ## 1. Obtain Required Code and Datasets for Tutorial
