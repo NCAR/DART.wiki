@@ -41,7 +41,7 @@ Then, find the appropriate GIT branch and matching hash.
 The conversion from svn to git resulted in git log entries that contain the svn branch and svn revision number:
 
 ```
-commit **773e6a23b0b73a2a11c2188d22626614950d0130**
+commit 773e6a23b0b73a2a11c2188d22626614950d0130
 Author: John Doe <someone@ucar.edu>
 Date:   Wed Jul 31 14:56:01 2019 +0000
 
@@ -77,7 +77,11 @@ Or undo this operation with:
 
 Turn off this advice by setting config variable advice.detachedHead to false
 
-HEAD is now at 773e6a23b add the start of a test for our sort routines. for sorts there are two things to test - that it gives the correct results, and that it is fast.  so there are some starts of timing routines in this test as well.
+HEAD is now at 773e6a23b
+    add the start of a test for our sort routines.
+    for sorts there are two things to test - that it gives
+    the correct results, and that it is fast.  so there are
+    some starts of timing routines in this test as well.
 0[1013] machine:dartGIT %
 ```
 
@@ -93,3 +97,5 @@ csh CompareDirectories.csh  dartSVN dartGIT  |& tee log.txt
 -or-
 csh CompareDirectories.csh  dartSVN dartGIT  2>&1 | tee log.txt
 ```
+
+left off here ...
