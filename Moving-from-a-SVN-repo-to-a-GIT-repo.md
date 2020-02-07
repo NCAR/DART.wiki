@@ -41,7 +41,7 @@ Then, find the appropriate GIT branch and matching hash.
 The conversion from svn to git resulted in git log entries that contain the svn branch and svn revision number:
 
 ```
-commit 773e6a23b0b73a2a11c2188d22626614950d0130
+commit **773e6a23b0b73a2a11c2188d22626614950d0130**
 Author: John Doe <someone@ucar.edu>
 Date:   Wed Jul 31 14:56:01 2019 +0000
 
@@ -55,4 +55,41 @@ Date:   Wed Jul 31 14:56:01 2019 +0000
     Former-commit-id: 4b6bb6ed15d572754a95b0bc04382035b4905ed0
 ```
 
-<left off here>
+Use the git commit hash (in this case the **bold** one) to check out the matching git version of the svn revision.
+
+```
+0[1012] machine:dartGIT % git checkout 773e6a23b0b73a2a11c2188d22626614950d0130
+Updating files: 100% (929/929), done.
+Note: switching to '773e6a23b0b73a2a11c2188d22626614950d0130'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 773e6a23b add the start of a test for our sort routines. for sorts there are two things to test - that it gives the correct results, and that it is fast.  so there are some starts of timing routines in this test as well.
+0[1013] machine:dartGIT %
+```
+
+From there, you can create a git branch with whatever name you like.
+I have written a script that will compare two directories and log all the files that are identical (excluding changes from SVN keywords) and put up a graphical comparison of the ASCII files that are different. If binary files are different, they are flagged as different in the run-time output. It is wise to capture the run-time output and search for differences.
+
+https://www.image.ucar.edu/pub/DART/CompareDirectories.csh.gz
+
+Uncompress the file, open it up and figure out what it is doing (always a good idea), and then run it.
+
+```
+csh CompareDirectories.csh  dartSVN dartGIT  |& tee log.txt
+-or-
+csh CompareDirectories.csh  dartSVN dartGIT  2>&1 | tee log.txt
+```
