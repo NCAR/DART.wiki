@@ -1,0 +1,346 @@
+# How to do things in GIT
+
+* [Differencing](#differencing)
+* [Working with Remotes](#working-with-remotes)
+* [Recovering deleted files](#recovering-deleted-files)
+* [Merging branches](#merging-branches)
+* [Customizing your GIT environment](#customizing-your-git-environment)
+* [Resolving GIT problems](#resolving-git-problems)
+* [Multiple branches locally](#multiple-branches-locally)
+* [Pull Request Cleanup](#pull-request-cleanup)
+
+## Useful command-line examples
+
+<table width=100%>
+<tr><td width=40%>git&nbsp;checkout&nbsp;[branch]&nbsp;--&nbsp;[file]</td> 
+    <td>checkout specific files from this branch into the branch you currently have checked out</td>
+</tr>
+<tr><td>git&nbsp;fetch&nbsp;[remote]&nbsp;[branch]<br>
+        git checkout [branch]</td> 
+    <td>create a local branch from a branch on the remote repo</td>
+</tr>
+<tr><td>git status -uno</td>
+    <td> shows changed files, and suppresses listing all untracked files</td>
+</tr> 
+<tr><td>git status -uall</td>
+    <td>insanity</td>
+</tr>
+<tr><td>git status -ignored</td>
+    <td>shows status of files which are normally ignored because of a .gitignore file</td>
+</tr>
+<tr><td>git add [file] [file2] [file3] </td>
+    <td>Adds this file to the list of things that will be committed</td>
+</tr>
+<tr><td>git commit </td>
+    <td>Actually commits the files to your repo</td>
+</tr>
+</table>
+
+## Differencing
+"port install diffuse" if you don't have it on your laptop,
+    "module load diffuse" on the supers
+
+<table width=100%>
+<tr><td width=50%>git diff [file] origin/master</td>
+    <td>differences between your checked out version and your fork of the master</td>
+</tr>
+<tr><td>git diff --name-only upstream/master</td>
+    <td>list of files that are different on my current branch vs shared repo master</td>
+</tr>
+<tr><td>git diff --name-only [remotename]/[branch]</td>
+    <td>list of files that are different on my branch vs some other remote branch</td>
+</tr>
+<tr><td>diffuse [file]</td>
+    <td>the diffuse* tool diffs the file against the HEAD version of the file</td>
+</tr>
+<tr><td>diffuse -r HEAD~N [file]</td>
+    <td>diffs the file against N versions before HEAD</td>
+</tr>
+<tr><td>diffuse -r #hash# [file]</td>
+    <td>diffs the file against the specific version</td>
+</tr>
+</table>
+
+### git diff allows several algorithms ... 
+TJH: I am trying these to see which one is 'best'.
+These are straight from `man git-diff`
+```
+       --diff-algorithm={patience|minimal|histogram|myers}
+           Choose a diff algorithm. The variants are as follows:
+
+           default, myers
+               The basic greedy diff algorithm. Currently, this is the default.
+
+           minimal
+               Spend extra time to make sure the smallest possible diff is produced.
+
+           patience
+               Use "patience diff" algorithm when generating patches.
+
+           histogram
+               This algorithm extends the patience algorithm to "support low-occurrence common elements".
+```
+
+***
+## Working with remotes
+### How do you refer to remote repositories?
+
+We agreed to use the names _origin_ and _upstream_ the same way most other github users do.  We assume you have made a personal fork (the _origin_) of the DART_development repository (the _upstream_ repository), and then cloned the _origin_. The source of the clone is automatically added as the _origin_, but it is useful to also have a way to compare or pull from the _upstream_ repository. You will likely need to add a remote, both are shown for reference. Note that the syntax used above requires setting up SSH keys on GitHub, which greatly streamlines the day-to-day workflow by relieving the requirement to incessantly type passwords.
+
+`git remote add origin	 git@github.com:your_github_user_name/DART_development`  
+`git remote add upstream git@github.com:NCAR/DART_development`  
+
+You can add many remotes ... so if you want to compare your version with my version or maybe pull down my branch to test, you can do that too ... I can give you read permission on my repo.
+
+`git remote add tim      git@github.com:timhoar/DART_development`  
+
+To get the string to use for other remote repositories, go to github and click on the green 'Clone or download' button on the repo page you want to use, and have it show you the URL to copy and paste.
+
+
+<table width=100%>
+<tr><td width=50%>git remote -v </td>
+    <td> shows what remote repositories your local git repo knows about</td></tr>
+<tr><td>git remote add [name] [URL_for_remote]</td>
+    <td> adds a name for a remote repository.</td></tr>
+</table>
+
+
+### Copying your local repo changes to your own github repo ... and undoing that.
+
+<table width=100%>
+<tr><td width=50%>git push origin [branchname]</td>
+    <td>Assuming you have 'origin' as the name of your own github repo,
+        copy changes in your currently checked out branch to the named
+        branch in your github repo </td></tr>
+<tr><td>git push [remote] --delete [branchname]</td>
+    <td>Delete a branch on a remote. Does nothing to the local branch.</td></tr>
+</table>
+
+
+### Copying changes from your github repo to your local repo
+
+<table width=100%>
+<tr><td width=50%>git&nbsp;pull&nbsp;origin&nbsp;[branchname]</td>
+    <td> Assuming you have 'origin' as the name of your own github repo,
+         copy changes from that repo to your currently checked out copy</td></tr>
+</table>
+
+
+***
+### Someone created a new branch and pushed it to the NCAR/DART_development repository.  How do I add it to my fork of the repo, and work on it on my laptop?
+
+<table width=100%>
+<tr><td width=50%>git fetch [remotename]</td>
+    <td>get all of the branches from the remote into your local repo</td></tr>
+<tr><td>git branch -a</td>
+    <td>  list all of the branches ... say we are interested in 'test'</td></tr>
+<tr><td>git checkout -b test [remotename]/[test]</td>
+    <td> actually check out a local copy</td></tr>
+</table>
+
+***
+### I made changes to my branch.  How do I get people to review the changes and add them to the main NCAR/DART_development repo?
+
+Make sure your changes are pushed up to your fork of the repository.  (See command lines above for details on this.)  Then do this on the github web page:
+
+- go to the page for YOUR fork of DART_development
+- create a pull request by clicking the 'create pull request' button
+- describe your changes
+- add reviewers
+- create the request
+- wait for people to comment. address the comments, either online or in person if discussion needed
+- when all reviewers have approved the changes, merge them into the NCAR/DART_development by clicking the green 'merge' button 
+
+***
+### Recovering deleted files 
+
+This only applies to files that were version-controlled (naturally!>?) This method will restore the file - the entire file history will be available via `git log --follow`. If you leave off the `--follow`, you only get the most recent part of the log, not the part before the inadvertent delete.
+
+- Find out which commit deleted the files.
+- Take note of the commit.
+- check out the deleted file from the _preceeding_ commit.
+
+<table width=100%>
+<tr><td width=50%>git log --diff-filter=D --summary</td>
+    <td>This command will list all the commits which have deleted files, as well as the files deleted.</td></tr>
+</table>
+
+The output will look something like
+```
+commit e0483828b7b2b6ce5f3011f0ef4ac566eeb75fac
+Author: Tim Hoar <thoar@ucar.edu>
+Date:   Mon Aug 19 16:10:35 2019 -0600
+
+    removing simply 'dot' graphs
+   
+    These were baggage from the earliest days of implementing rma.
+    They are no longer needed given the graphs created by either FORD
+    or doxygen.
+
+ delete mode 100644 docs/Graphs/distributed_state_files.gv
+ delete mode 100644 docs/Graphs/distributed_state_files.gv.svg
+ delete mode 100644 docs/Graphs/forward_operator.gv
+ delete mode 100644 docs/Graphs/forward_operator.gv.svg
+ delete mode 100755 docs/Graphs/run_all_dots.sh
+ delete mode 100644 docs/Graphs/window.gv
+ delete mode 100644 docs/Graphs/window.gv.svg
+```
+
+<table width=100%>
+<tr><td width=50%>git checkout commid_id^1 filename</td>
+    <td>The ^1 appended to the commit_id means the previous commit.</td></tr>
+<tr><td width=50%>git checkout e0483828b7^1 docs/Graphs/window.gv</td>
+    <td>Restores docs/Graphs/window.gv for example.</td></tr>
+</table>
+
+### Updating your local clone to the latest repo version
+
+If you have integrated changes to your repo (e.g. from a pull request) and would like to update your local clone to the latest version of the repository, you need to conceptually perform two different git operations: a **fetch** and a **merge**.
+
+A **fetch** is a non-destructive, non-intrusive operation that downloads the latest file change information from the repository to your local machine. It is thus recommended to **fetch** often and without fear.
+
+The second operation, the **merge**, is an intrusive operation that will attempt to combine any changes to your local clone with any changes from the repository. This may result in a **conflict** which will need to be manually addressed.
+
+It is possible to combine these two steps into a single git command, which is called a **pull**.
+
+<table width=100%>
+<tr><td>(Two steps: fetch then merge)</td><td>(Single step: combines a fetch and a merge)</td></tr>
+<tr><td> git fetch [remote] [branch]</td><td>git pull [remote] [branch]</td></tr>
+<tr><td> git merge [remote]/[branch]</td></tr>
+</table>
+
+***
+### Merging branches
+In the case of a conflict, you may need some (or a lot) of additional work to get your changes integrated with the repository. This section details the commands necessary for this.
+
+**It is strongly recommended to capture STDOUT and STDERR so you can figure out which files were conflicted.**\
+You can use any of the diff algorithms as the value of the '-X'.\
+I don't feel like I've been particularly successful resolving conflicts.\
+I don't know how to configure GitHub to use a specific one ...
+
+<table width=100%>
+<tr><td>(sh)</td>
+    <td> git merge -s recursive -Xpatience [branch] 2>&1 | tee merge_log.txt</td></tr>
+<tr><td>(csh)</td>
+    <td> git merge -s recursive -Xminimal [branch] |& tee merge_log.txt</td></tr>
+</table>
+<table width=100%>
+<tr><td>git merge -s recursive -Xtheirs [branch]</td>
+    <td>use [branch] files to resolve conflicts</td></tr>
+<tr><td>git merge -s recursive -Xours [branch]</td>
+    <td>use files from current branch to resolve conflicts</td></tr>
+</table>
+
+Should you encounter a CONFLICT, you can resolve it by hand and then
+```
+git add <each filename>
+git commit
+-or (maybe) -
+git merge --continue
+-or if you really want to 'do-over'-
+git merge --abort
+```
+To be honest, when I have CONFLICTS, I don't know what to do with some of the files created by the merge. These are some files that _may_ go away when the conflict is resolved. I have no idea why I have multiples of them.
+```
+  assimilation_code/programs/obs_assim_count/work/path_names_preprocess~HEAD
+  assimilation_code/programs/obs_assim_count/work/path_names_preprocess~master
+  assimilation_code/programs/obs_total_error/work/path_names_preprocess~HEAD
+  assimilation_code/programs/obs_total_error/work/path_names_preprocess~HEAD_0
+  assimilation_code/programs/obs_total_error/work/path_names_preprocess~master
+  assimilation_code/programs/obs_total_error/work/path_names_preprocess~master_0
+```
+
+
+***
+## Customizing your GIT environment
+Git is highly customizable. You can define your own commands as shortcuts for some of the longer syntaxes, you can specify your desired differencing tool, etc. by declaring them in your '~/.gitconfig'
+
+```
+[core]
+        excludesfile = /Users/<yournamehere>/.gitignore_global
+        editor = vim
+[user]
+        name = John Doe
+        email = <yournamehere>@ucar.edu
+[alias]
+        lol     = log --graph --decorate --oneline --all
+        short   = log --abbrev-commit --pretty=oneline
+        root    = rev-parse --show-toplevel
+        st      = status
+        mod     = status -uno
+        stig    = status --ignored
+        unstage = reset HEAD --
+        last    = log -1 HEAD
+```
+
+***
+## Resolving GIT problems
+
+Here's one I got when I tried to update a rather out-of-date repository:
+```
+0[509] webpub:~/git/group > git pull
+Username for 'https://git.ucar.edu': thoar
+Password for 'https://thoar@git.ucar.edu': 
+remote: Counting objects: 148, done.
+remote: Compressing objects: 100% (146/146), done.
+remote: Total 148 (delta 81), reused 0 (delta 0)
+Receiving objects: 100% (148/148), 83.83 MiB | 10.75 MiB/s, done.
+fatal: cannot pread pack file: Bad file descriptor
+fatal: index-pack failed
+```
+
+A web-search suggested I increase this buffer to 500M (524288000) but that is what I
+had (by default?), so I doubled it - and it worked.
+
+```
+0[515] webpub:~/git/group > git config http.postBuffer
+524288000
+0[516] webpub:~/git/group > git config http.postBuffer 1073741824
+0[517] webpub:~/git/group > git pull
+remote: Counting objects: 148, done.
+remote: Compressing objects: 100% (146/146), done.
+remote: Total 148 (delta 81), reused 0 (delta 0)
+Receiving objects: 100% (148/148), 83.83 MiB | 11.77 MiB/s, done.
+Resolving deltas: 100% (81/81), completed with 5 local objects.
+From https://git.ucar.edu/dares-group
+   23623ee..b298580  master     -> origin/master
+Merge made by the 'recursive' strategy.
+...
+```
+
+
+***
+## Multiple branches locally
+
+GIT "worktrees" allow one to have multiple branches from a single repository available at the same time
+without the overhead (i.e. disk) of completely redundant repositories. The definitive source is https://git-scm.com/docs/git-worktree.   Newer Git versions have better support for worktree - on cheyenne, there is a git module for version 2.22 which was used for the following examples.
+Here is how I added a worktree for an existing branch named "BRANCHNAME". The example presumes that you are actually IN the GIT repository of interest. The worktree (i.e. branch) must be made one directory 'up'.
+The '-b' option is required to avoid being left in a detached head state.
+
+`git worktree add -b [BRANCHNAME] ../[NEWDIRECTORY] remotes/[REMOTE]/[BRANCHNAME]`
+
+This will create a new worktree with a new branch (from 'master') in a new directory of the same name:
+
+`git worktree add ../[BRANCHNAME]`
+
+And to delete the worktree (this does not delete the branch):
+
+`git worktree remove ../[BRANCHNAME]`
+
+***
+## Pull Request Cleanup
+
+This section could also be called 'How do I delete a local branch if it has been deleted on the remote?'
+After a feature branch Pull Request has been merged, it is good style to delete the feature branch. Since developers typically have multiple clones of the feature branch, and may have multiple remotes with that same feature branch, trying to keep everyone consistent can be a challenge.
+
+You can use the `git fetch --prune` command to delete resolved/removed branches on a repository (presuming that branch has been removed from the remote). _The `git fetch` command will still fetch new content from the remote._ It always feels more comfortable if you know what is going to happen:
+
+`git fetch --dry-run --prune [REMOTE]`
+
+If this looks good to you, go ahead and
+
+`git fetch --prune [REMOTE]`
+
+According to an article on Stackoverflow https://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-branch-locally-and-remotely ... if you have deleted a branch locally and want to remove it from a remote, there is some obtuse syntax:
+
+`git push [REMOTE] :[BRANCHNAME]`
