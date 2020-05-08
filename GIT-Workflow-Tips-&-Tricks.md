@@ -335,33 +335,61 @@ There is a lot to know about pull requests. My first suggestion is to search for
 to get background information. The terms used here refer specifically to the way
 we operate with the DART project. 
 
+### Issuing a pull request
+
 The 'big picture' view is that you have forked the DART project to create your own repository on Github
 and then cloned your repository to some machine. Your repository on GitHub will have a remote name of 'origin'. At some point, you something to share with the rest of the project. The phases are: 
-1. issue a pull request
-1. people comment on the pull request
-1. people make suggestions
-1. you implement and test the suggestions on your local machine
-1. you push these changes to your GitHub repository (same branch)
-1. people love what you did and would love it even more if you changed one more thing
-1. you implement and test the new changes on your local machine
-1. you push these changes to your GitHub repository (same branch)
-1. people relent, resolve the comments, and approve the pull request
-1. someone with write/admin privileges merges the pull request.
+* issue a pull request
+* people comment on the pull request
+* people make suggestions
+* you implement and test the suggestions on your local machine
+* you push these changes to your GitHub repository (same branch)
+* people love what you did and would love it even more if you changed one more thing
+* you implement and test the new changes on your local machine
+* you push these changes to your GitHub repository (same branch)
+* people relent, resolve the comments, and approve the pull request
+* someone with write/admin privileges merges the pull request.
 
 Good practice dictates that the stuff to share is on a branch that has a different name than 'master'.
 There is no real difference between any of the branches, and there is nothing special about 'master'
 other than we will ultimately use it to consolidate all the code we want to use as the basis for the next release. We keep 'master' current and well-tested. It is a good idea to keep your development branches consistent with 'master'. Any tagged release will get bugfixed, but that's all.
 
 Back to pull requests.
-1. Create a branch with a short name that captures something about what your branch does. It is a good idea to create a new branch rather than use your existing development branch for reasons that may become apparent later.
+1. Create a temporary branch with a short name that captures something about what your branch does. It is a good idea to create a new branch rather than use your existing development branch for reasons that may become apparent later.
    - `git checkout -b [new_branch_name] [existing_tested_branch]`
-2. Push your branch to your GitHub repository
+2. Push your new branch to your GitHub repository
    - `git push origin [new_branch_name]`
 3. Go to your GitHub repository and use the web interface to create a pull request. Since you have just pushed a branch, GitHub generally prompts you with a banner item asking if you'd like to issue a pull request. There is always a button `New pull request` next to the `Branch` button from the 'Code' tab. Next to the 'Code' tab is a 'Pull Request' tab - you can use that too. Make sure you choose the proper branches ... the repository and branch you would like to merge ONTO will be on the left, your repository and new branch should be on the left.
 GitHub provides an arrow to denote the intended flow of information. Everyone on the DART team gets notified of every pull request to NCAR/DART.
-4. The pull request 'Conversation' tab is really useful. If you have a specific reviewer in mind, use the 'reviewers' button 
+4. The pull request 'Conversation' tab is really useful. If you have a specific reviewer in mind, use the 'reviewers' button - be aware that after you select a reviewer and 'click somewhere' to end the selection process, it takes a second for the reviewer to appear in the reviewer list.
+5. At some point, someone takes a look and makes comments - hopefully by clicking on the little '+' symbol near
+each line they'd like to comment on. If they choose the 'Start a Review' option, all the comments get digested into a single email when they 'Submit Review'. Otherwise, each comment spawns an email.
+6. Respond to the comments using the same facility. If the comment thread is resolved to everyone's satisfaction, resolve the comment.
+7. If you need to make changes, make them **on the same branch** on your machine and test them. If they pass,
+you can simply push that branch to your GitHub repository again and the pull request _automatically_ reflects the new content. Beautiful. You do not need to issue another pull request.
+8. When the pull request gets merged, you can take the opportunity to make your repositories consistent.
+The following command will merge the changes to whatever branch you have checked out on your local machine.
+The `-s recursive -Xpatience` options are pretty nice and do a better job of presenting any conflicts.
+   - `git pull -s recursive -Xpatience upstream <upstream_branch_in_question>`
+9. Delete the temporary branch that was used to create the pull request.
 
-<this is a work in progress - I have more to add>
+Since reviews are not instantaneous, it is nice to be able to continue working. This is one of the benefits of
+creating a temporary branch. Your development work can continue and if you need to go back to make changes, you can check out the temporary branch, make the change, push it, then check out your development branch and keep going. Whatever new development is happening is then not part of the updated pull request (unless you want it to be).
+
+### Reviewing a pull request
+
+If you have been asked to review a pull request, it may be necessary to actually run and test someone's request.
+If you have write access to the repository that will ultimately be modified, the GitHub 'conversation' view will have a subtle link to the 'command line instructions' next to the big green 'Merge pull request' button. The link will provide explicit instructions with actual repository and branch names. Nice. Be aware that they also provide instructions ('Step 2') on how to make changes and 'update on GitHub'. If you choose to perform their
+last step: `git push [remote] master`; you are actually **merging and closing** the pull request!
+
+If you have read access to the requestor's GitHub repository, you can pull a copy of that branch and test it.
+As always, things go smoother if you have all your modifications committed or stashed. The process is something like:
+```
+git checkout -b [user-users_merge_branch] [whatever_branch_they_are_wanting_to_contribute_to]
+git pull https://github.com/[their_github_username]/[their_fork_name] [users_merge_branch]
+```
+If you are reading this paragraph, you don't have write permission to the upstream repository, so you don't have
+to worry about that responsibility. Making comments and suggestions, yes; actually merging, no.
 
 ***
 ## Pull Request Cleanup
