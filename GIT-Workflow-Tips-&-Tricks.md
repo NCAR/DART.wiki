@@ -7,6 +7,7 @@
 * [Customizing your GIT environment](#customizing-your-git-environment)
 * [Resolving GIT problems](#resolving-git-problems)
 * [Multiple branches locally](#multiple-branches-locally)
+* [Pull Requests](#pull-requests)
 * [Pull Request Cleanup](#pull-request-cleanup)
 
 ## Useful command-line examples
@@ -326,6 +327,41 @@ This will create a new worktree with a new branch (from 'master') in a new direc
 And to delete the worktree (this does not delete the branch):
 
 `git worktree remove ../[BRANCHNAME]`
+
+***
+## Pull Requests
+
+There is a lot to know about pull requests. My first suggestion is to search for 'GitHub Pull Requests'
+to get background information. The terms used here refer specifically to the way
+we operate with the DART project. 
+
+The 'big picture' view is that you have forked the DART project to create your own repository on Github
+and then cloned your repository to some machine. Your repository on GitHub will have a remote name of 'origin'. At some point, you something to share with the rest of the project. The phases are: 
+1. issue a pull request
+1. people comment on the pull request
+1. people make suggestions
+1. you implement and test the suggestions on your local machine
+1. you push these changes to your GitHub repository (same branch)
+1. people love what you did and would love it even more if you changed one more thing
+1. you implement and test the new changes on your local machine
+1. you push these changes to your GitHub repository (same branch)
+1. people relent, resolve the comments, and approve the pull request
+1. someone with write/admin privileges merges the pull request.
+
+Good practice dictates that the stuff to share is on a branch that has a different name than 'master'.
+There is no real difference between any of the branches, and there is nothing special about 'master'
+other than we will ultimately use it to consolidate all the code we want to use as the basis for the next release. We keep 'master' current and well-tested. It is a good idea to keep your development branches consistent with 'master'. Any tagged release will get bugfixed, but that's all.
+
+Back to pull requests.
+1. Create a branch with a short name that captures something about what your branch does. It is a good idea to create a new branch rather than use your existing development branch for reasons that may become apparent later.
+   - `git checkout -b [new_branch_name] [existing_tested_branch]`
+2. Push your branch to your GitHub repository
+   - `git push origin [new_branch_name]`
+3. Go to your GitHub repository and use the web interface to create a pull request. Since you have just pushed a branch, GitHub generally prompts you with a banner item asking if you'd like to issue a pull request. There is always a button `New pull request` next to the `Branch` button from the 'Code' tab. Next to the 'Code' tab is a 'Pull Request' tab - you can use that too. Make sure you choose the proper branches ... the repository and branch you would like to merge ONTO will be on the left, your repository and new branch should be on the left.
+GitHub provides an arrow to denote the intended flow of information. Everyone on the DART team gets notified of every pull request to NCAR/DART.
+4. The pull request 'Conversation' tab is really useful. If you have a specific reviewer in mind, use the 'reviewers' button 
+
+<this is a work in progress - I have more to add>
 
 ***
 ## Pull Request Cleanup
