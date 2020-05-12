@@ -194,20 +194,21 @@ Date:   Mon Aug 19 16:10:35 2019 -0600
     <td>Restores docs/Graphs/window.gv for example.</td></tr>
 </table>
 
-### Updating your local clone to the latest repo version
+***
+### Updating your local repository to the latest GitHub repository version
 
-If you have integrated changes to your repo (e.g. from a pull request) and would like to update your local clone to the latest version of the repository, you need to conceptually perform two different git operations: a **fetch** and a **merge**.
+If you have integrated changes to your repo (e.g. from a pull request) and would like to update your local repository to the latest version of the GitHub repository, you need to conceptually perform two different git operations: a **fetch** and a **merge**.
 
 A **fetch** is a non-destructive, non-intrusive operation that downloads the latest file change information from the repository to your local machine. It is thus recommended to **fetch** often and without fear.
 
 The second operation, the **merge**, is an intrusive operation that will attempt to combine any changes to your local clone with any changes from the repository. This may result in a **conflict** which will need to be manually addressed.
 
-It is possible to combine these two steps into a single git command, which is called a **pull**.
+It is possible to combine these two steps into a single git command, which is called a **pull**. I will tell you I am not a fan of the default differencing algorithm. When it decides there is a conflict it will put conflict delimeters around every line instead of grouping the changes into one region to resolve. The following commands have some options that I like that result in fewer (but perhaps larger) conflicts that I find to be easier to resolve.
 
 <table width=100%>
 <tr><td>(Two steps: fetch then merge)</td><td>(Single step: combines a fetch and a merge)</td></tr>
-<tr><td> git fetch [remote] [branch]</td><td>git pull [remote] [branch]</td></tr>
-<tr><td> git merge [remote]/[branch]</td></tr>
+<tr><td> git fetch [remote] [branch]</td><td>git pull -s recursive -Xpatience [remote] [branch]</td></tr>
+<tr><td> git merge -s recursive -Xpatience [remote]/[branch]</td></tr>
 </table>
 
 ***
@@ -223,7 +224,7 @@ I don't know how to configure GitHub to use a specific one ...
 <tr><td>(sh)</td>
     <td> git merge -s recursive -Xpatience [branch] 2>&1 | tee merge_log.txt</td></tr>
 <tr><td>(csh)</td>
-    <td> git merge -s recursive -Xminimal [branch] |& tee merge_log.txt</td></tr>
+    <td> git merge -s recursive -Xpatience [branch] |& tee merge_log.txt</td></tr>
 </table>
 <table width=100%>
 <tr><td>git merge -s recursive -Xtheirs [branch]</td>
@@ -327,6 +328,12 @@ This will create a new worktree with a new branch (from 'master') in a new direc
 And to delete the worktree (this does not delete the branch):
 
 `git worktree remove ../[BRANCHNAME]`
+
+One thing to note about worktrees and `diffuse`. There is a handy shell alias that allows `diffuse` to work well in a worktree environment (the following is for csh, modify to your own shell):
+```
+alias gitdiff 'git difftool --tool=diffuse --no-prompt \!*'
+```
+otherwise, `diffuse` does not seem to be able to query the git resources to reconstruct the HEAD version of whatever you are differencing (it normally does that on its own). If you launch `diffuse <filename>` and one panel is completely blank ... you are either on a worktree or the file is not under version control. That's your clue to use `gitdiff`. Of course, you could just use `gitdiff` in the first place ...
 
 ***
 ## Pull Requests
