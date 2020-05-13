@@ -154,8 +154,41 @@ Make sure your changes are pushed up to your fork of the repository.  (See comma
 
 ***
 ### Recovering deleted files 
+This only applies to files that were version-controlled. There are two scenarios:
+- you simply used a UNIX command (`rm` or `mv` or ...) and the file is simply not present anymore -OR-
+- you used a Git command (`git rm`) to remove the file from some branch (the file always exists in the repository).
 
-This only applies to files that were version-controlled (naturally!>?) This method will restore the file - the entire file history will be available via `git log --follow`. If you leave off the `--follow`, you only get the most recent part of the log, not the part before the inadvertent delete.
+#### If you used a UNIX command to remove the file or directory
+Recovering a deleted file or directory that was version-controlled is simple. In GIT-speak, this is simply 'discarding a change in the working directory'. Here is an example of how I deleted and then restored the file (it works equally well on directories):
+```
+0[1090] cisl-minnetonka:~/git/DART_development % rm CHANGELOG.md
+0[1091] cisl-minnetonka:~/git/DART_development % git status -uno
+On branch master
+Your branch is ahead of 'upstream/master' by 3 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    CHANGELOG.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+0[1092] cisl-minnetonka:~/git/DART_development % git restore CHANGELOG.md
+0[1093] cisl-minnetonka:~/git/DART_development % git status -uno
+On branch master
+Your branch is ahead of 'upstream/master' by 3 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit (use -u to show untracked files)
+0[1094] cisl-minnetonka:~/git/DART_development % 
+```
+Please note that somewhere between git v 1.21 and 1.25, the `restore` command was introduced.
+If `restore` does not work for you, `git checkout -- <filename>` should do the trick. Git will actually
+prompt you for the right syntax to 'discard changes in working directory', so try that first.
+
+#### If you used `git rm` to remove something.
+
+This method will restore the file - the entire file history will be available via `git log --follow`. If you leave off the `--follow`, you only get the most recent part of the log, not the part before the inadvertent delete.
 
 - Find out which commit deleted the files.
 - Take note of the commit.
