@@ -36,3 +36,28 @@ This section gives a list of things you **should** do as well as things you **sh
 character(len=*), parameter :: source   = 'clm/model_mod.f90'
 ```
 
+### Forking DART or DART_Development
+One of the advantages to using GitHub is the ability to have your own repository and graphically and visually compare your repository to some other repository. GitHub makes it easy to create your own repository on Github via a process called 'Fork'ing. Simply click the 'Fork' icon from the DART repository and GitHub will do the rest. If you do not have a GitHub account, you will be prompted to create one. GitHub has instructions for forking a repository on the following page: https://help.github.com/en/github/getting-started-with-github/fork-a-repo.
+
+Great - so now you have a repository on GitHub. Time to get a repository on a machine. That process is called 'cloning', and GitHub provides a button for that. There are two choices for the protocol to use to let GitHub and you machine communicate: HTTP or SSH. Either one will work, if you go through the setup process to generate SSH keys (again, GitHub has instructions for that), you will not need to type your GitHub password very often (you still need it to log in, change your personal settings, etc.) The GitHub tutorial for cloning is:
+https://help.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository
+
+### Making a feature branch
+
+Experience has shown that it is best to keep your development on a branch _other_than_ 'master'. A 'feature branch'. Periodically, it will probably be necessary to merge changes from the master branch back onto the feature branch. There is nothing special about a feature branch other than how it is used. There is nothing wrong with having multiple feature branches - in fact, quite the opposite. Since every repository has all the branches, making a new branch (from master, for example) and automatically checking it out - is simple:
+```
+git checkout -b <new_branch> <existing_branch>
+```
+The only complication is if you have uncommitted changes on your current branch. There is a possibility that
+checking out a new branch will cause a conflict or try to replace an unversioned file with a versioned one of the same name. Git is understandably cautious in these cases and will not perform the task and issue a warning with instructions on how to fix the situation.
+
+### Terminology
+
+We agreed to use the names _origin_ and _upstream_ the same way most other github users do.  We assume you have made a personal fork (the _origin_) of the DART repository (the _upstream_ repository), and then cloned the _origin_. The source of the clone is automatically added as the _origin_, but it is useful to also have a way to compare or pull from the _upstream_ repository. You will likely need to add a remote, both are shown for reference. Note that the syntax used above requires setting up SSH keys on GitHub, which greatly streamlines the day-to-day workflow by relieving the requirement to incessantly type passwords.
+```
+git remote add origin	 git@github.com:your_github_user_name/DART
+git remote add upstream git@github.com:NCAR/DART
+```
+
+### DART-centric cheat-sheet of Git commands
+See the Wiki: https://github.com/NCAR/DART/wiki/GIT-Workflow-Tips-&-Tricks
