@@ -44,9 +44,9 @@ https://help.github.com/en/github/creating-cloning-and-archiving-repositories/cl
 
 ### Making a feature branch
 
-Experience has shown that it is best to keep your development on a branch _other_than_ 'master'. A 'feature branch'. Periodically, it will probably be necessary to merge changes from the master branch back onto the feature branch. There is nothing special about a feature branch other than how it is used. There is nothing wrong with having multiple feature branches - in fact, quite the opposite. Since every repository has all the branches, making a new branch (from master, for example) and automatically checking it out - is simple:
+Experience has shown that it is best to keep your development on a branch _other_than_ 'master'. A 'feature branch'. Periodically, it will probably be necessary to merge changes from the master branch back onto the feature branch. There is nothing special about a feature branch other than how it is used. There is nothing wrong with having multiple feature branches - in fact, quite the opposite. Since every repository has all the branches, making a new branch (from master, in this example) and automatically checking it out - is simple:
 ```
-git checkout -b <new_branch> <existing_branch>
+git checkout -b <new_branch> master
 ```
 The only complication is if you have uncommitted changes on your current branch. There is a possibility that
 checking out a new branch will cause a conflict or try to replace an unversioned file with a versioned one of the same name. Git is understandably cautious in these cases and will not perform the task and issue a warning with instructions on how to fix the situation.
