@@ -55,7 +55,7 @@ checking out a new branch will cause a conflict or try to replace an unversioned
 
 We agreed to use the names _origin_ and _upstream_ the same way most other github users do.  We assume you have made a personal fork (the _origin_) of the DART repository (the _upstream_ repository), and then cloned the _origin_. The source of the clone is automatically added as the _origin_, but it is useful to also have a way to compare or pull from the _upstream_ repository. You will likely need to add a remote, both are shown for reference. Note that the syntax used above requires setting up SSH keys on GitHub, which greatly streamlines the day-to-day workflow by relieving the requirement to incessantly type passwords.
 ```
-git remote add origin	 git@github.com:your_github_user_name/DART
+git remote add origin	git@github.com:your_github_user_name/DART
 git remote add upstream git@github.com:NCAR/DART
 ```
 
