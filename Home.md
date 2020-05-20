@@ -42,7 +42,7 @@ This section gives a list of things you **should** do as well as things you **sh
 character(len=*), parameter :: source   = 'clm/model_mod.f90'
 ```
 
-### Forking DART or DART_Development
+### Forking DART
 One of the advantages to using GitHub is the ability to have your own repository and graphically and visually compare your repository to some other repository. GitHub makes it easy to create your own repository on Github via a process called 'Fork'ing. Simply click the 'Fork' icon from the DART repository and GitHub will do the rest. If you do not have a GitHub account, you will be prompted to create one. GitHub has instructions for forking a repository on the following page: https://help.github.com/en/github/getting-started-with-github/fork-a-repo.
 
 Great - so now you have a repository on GitHub. Time to get a repository on a machine. That process is called 'cloning', and GitHub provides a button for that. There are two choices for the protocol to use to let GitHub and you machine communicate: HTTP or SSH. Either one will work, if you go through the setup process to generate SSH keys (again, GitHub has instructions for that), you will not need to type your GitHub password very often (you still need it to log in, change your personal settings, etc.) The GitHub tutorial for cloning is:
@@ -65,5 +65,15 @@ git remote add origin	git@github.com:your_github_user_name/DART
 git remote add upstream git@github.com:NCAR/DART
 ```
 
+### Contributing to DART - Pull Requests
+
+Contributing your efforts to DART is best done through the GitHub Pull Request (PR) mechanism. Since your GitHub DART repository was Forked from the NCAR/DART GitHub repository, this is a rather simple process. GitHub has the following detailed help page on Pull Requests: https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests
+
+Essentially, the GitHub interface allows you to offer up the changes on your feature branch to the group that administers the NCAR/DART repository. The PR destination branch should be the NCAR/DART branch you used as the starting point for your feature branch. The PR interface allows people to make specific comments on individual lines of code and provide feedback on the proposed changes or additions. You can make changes on your local repository, test them, and push those changes to your same branch on GitHub and the same PR is updated. The reviewers are automatically notified. You can use the PR interface to 'Resolve' individual comments (please add a comment explaining **why** you are Resolving the comment!). The reviewers can also download a copy of your feature branch and test it.
+
+What has happened so far is that there are some changes that the DART development team would like to make (implementing DART coding practices, etc) that are too trivial to require before accepting the PR. In these
+cases, the DAReS team can actually make the changes on their downloaded copy and merge and close the PR. Consequently, there may be minor differences between your original PR and what is actually merged. To keep things consistent, you should update your branch to remain up-to-date with the NCAR/DART branch.
+
 ### DART-centric cheat-sheet of Git commands
+
 See the Wiki: https://github.com/NCAR/DART/wiki/GIT-Workflow-Tips-&-Tricks
