@@ -28,6 +28,7 @@ Checkout DART/WRF-Chem branch "**__chem_upgrade__**" from Github repo
 >> git clone https://github.com/NCAR/DART_development  dart_wrfchem
 >> cd dart_wrfchem
 >> git checkout chem_upgrade
+```
 
 * Note:  $DART_DIR refers to top of DART code tree, e.g. dart_wrfchem/
 
