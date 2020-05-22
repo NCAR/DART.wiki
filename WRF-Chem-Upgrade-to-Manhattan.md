@@ -15,14 +15,19 @@
 * [Download WPSV3.9.1 from mmm website](https://www2.mmm.ucar.edu/wrf/users/downloads.html)
 * [Download WRFDA from mmm website](https://www2.mmm.ucar.edu/wrf/users/wrfda/downloads.html)
 
-Checkout DART/WRF-Chem branch "**__final_wrfchem_upgrade__**" from Github repo
-[https://github.com/fossell/DART_development](https://github.com/fossell/DART_development)
+ED Note:
+The `fossell/DART_development final_wrfchem_upgrade` branch was merged onto the `NCAR/DART_development chem_upgrade` branch with [PR #66](https://github.com/NCAR/DART_development/pull/66)
+
+~~Checkout DART/WRF-Chem branch "**__final_wrfchem_upgrade__**" from Github repo
+[https://github.com/fossell/DART_development](https://github.com/fossell/DART_development)~~
+
+Checkout DART/WRF-Chem branch "**__chem_upgrade__**" from Github repo
+[https://github.com/NCAR/DART_development](https://github.com/NCAR/DART_development)
 
 ```
->> git clone https://github.com/fossell/DART_development/  dart_wrfchem
+>> git clone https://github.com/NCAR/DART_development  dart_wrfchem
 >> cd dart_wrfchem
->> git checkout -b final_wrfchem_upgrade  origin/final_wrfchem_upgrade
-```
+>> git checkout chem_upgrade
 
 * Note:  $DART_DIR refers to top of DART code tree, e.g. dart_wrfchem/
 
