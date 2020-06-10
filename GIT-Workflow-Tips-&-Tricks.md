@@ -307,6 +307,9 @@ Git is highly customizable. You can define your own commands as shortcuts for so
         unstage = reset HEAD --
         last    = log -1 HEAD
 ```
+Furthermore, if you are an NCAR employee, it is advantageous to associate your NCAR affiliation with your GitHub membership. You can then create 'private' repos (among other things). Simply update your UCAR People Search profile. The instructions are provided here: 
+https://wiki.ucar.edu/display/SWES/GitHub+Organization+Membership
+Be aware that if you leave the organization it has ramifications for the longevity of your associated GitHub repositories. The SWES wiki has the details.
 
 ***
 ## Resolving GIT problems
