@@ -1,0 +1,27 @@
+using `CAM6`_ as the hindcast model
+
+Conventions;
+  :**YYYY or YY**:   the year of the data
+  :**MM**:           the month of the data
+  :**DD**:        day of the month
+  :**SSSSS**:        seconds of the day
+  :**INST**:        the instance (CESM terminology) or ensemble member, usually padded with 0s to 4 digits.
+  :**.tar**:        file can be unpacked with 'tar -x -f file_name.tar' or individual files in file_name.tar can be extracted.
+  :**.tgz**:        file should be unpacked using 'tar -x -z -f file_name.tgz',
+  :**.gz****:        file should be decompressed using 'gunzip file_name.gz',
+
+
+
+
+.. _CAM6:
+Model:
+^^^^^^^
+         CESM 2.1 release, also used for CMIP 6.
+         Atmosphere: CAM6.0.34
+         0.9 degree lat. x 1.2 degree longitude, 32 levels.
+         Land: CLM 5.0 BGC-CROP version, same grid as CAM.
+         SST: specified daily 0.25 degree from AVHRR.
+         CICE: coverage specified in SST file, the rest prognostic.
+         MOSART river model.
+         Aerosols, greenhouse gases, volcanic forcing: from CESM when available.
+      Model State: PS, T, U, V, Q, CLDLIQ, CLDICE, stored in CAM "initial" files.
