@@ -115,8 +115,8 @@ Checkout DART/WRF-Chem branch "**__chem_upgrade__**" from Github repo
 
 ## 3. Get Test data from Globus
 
-* Login to https://www.globusid.org/
-* Search for Endpoint “WRF/CHEM test data files”
+* Login to https://www.globus.org/
+* Search for Endpoint “WRF/CHEM test data files” shared from the NCAR Data Sharing Service
 * Download data files (includes test input data for the tutorial, and sample output data for the tutorial to compare results)
 
 
