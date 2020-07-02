@@ -1,5 +1,3 @@
-This page documents the process that created the 2 degree, finite volume CAM4 reanalysis. This page was originally JIRA ticke DARTSUP-351 created 27 May 2016 and updated 22 Aug 2016.
-
 The POP_force data sets were generated to provide ensembles of atmospheric
 forcing (from CAM4) to ocean assimilations (using POP). They have also been
 used to force land model assimilations (using CLM4.0).
@@ -10,6 +8,11 @@ They were created using the finite volume CAM4.0.1 (26 levels) at 2-degree resol
 Raeder, K., J. L. Anderson, N. Collins, and T. J. Hoar. **2016**. _An Ensemble of Atmospheric Forcing Files from a CAM reanalysis._ Research Data Archive at the National Center for Atmospheric Research, Computational and Information Systems Laboratory. https://doi.org/10.5065/38ED-RZ08
 
 and the DATM portion of the dataset is readily available at [RDA DS199.1](https://rda.ucar.edu/datasets/ds199.1)
+
+***
+***
+
+The rest of this page documents the process that created the 2 degree, finite volume CAM4 reanalysis. This page was originally JIRA ticket DARTSUP-351 created 27 May 2016 and updated 22 Aug 2016.
 
 There are several data products, which are described in detail below:
 1) State space output from DART
