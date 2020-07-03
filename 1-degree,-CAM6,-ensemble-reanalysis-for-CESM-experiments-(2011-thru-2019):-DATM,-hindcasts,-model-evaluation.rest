@@ -1,4 +1,15 @@
-using `CAM6`_ as the hindcast model
+using CAM6_
+ as the hindcast model
+
+consistent 
+   explicitly uses the 2 main sources of uncertainty
+   (observation errors and model ensemble spread)
+   to balance the information in the obs and in the model hindcast.
+
+* atm**YYYYMM**
+  f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.preassim.\ **YYYY-MM-DD-SSSSS**\ .tar            
+  OR
+  f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.forecast.\ **YYYY-MM-DD-SSSSS**\ .tar     
 
 Conventions;
   :**YYYY or YY**:   the year of the data
@@ -10,18 +21,38 @@ Conventions;
   :**.tgz**:        file should be unpacked using 'tar -x -z -f file_name.tgz',
   :**.gz****:        file should be decompressed using 'gunzip file_name.gz',
 
+=========================================  =========  ===============
+PRODUCT                                    Component  General Content
+=========================================  =========  ===============
+CESM Flux Coupler                          cpl7       Gridded data in the form that can be fed directly to CESM in "data atmosphere" (DATM) mode.
+CESM Atmosphere                            atm        CAM6.0 Gridded data.
+=========================================  =========  ===============
 
 
 
-.. _CAM6:
+.. _cam6:
 Model:
 ^^^^^^^
-         CESM 2.1 release, also used for CMIP 6.
-         Atmosphere: CAM6.0.34
-         0.9 degree lat. x 1.2 degree longitude, 32 levels.
-         Land: CLM 5.0 BGC-CROP version, same grid as CAM.
-         SST: specified daily 0.25 degree from AVHRR.
-         CICE: coverage specified in SST file, the rest prognostic.
-         MOSART river model.
-         Aerosols, greenhouse gases, volcanic forcing: from CESM when available.
-      Model State: PS, T, U, V, Q, CLDLIQ, CLDICE, stored in CAM "initial" files.
+* CESM 2.1 release, also used for CMIP 6.
+* Atmosphere: CAM6.0.34
+* 0.9 degree lat. x 1.2 degree longitude, 32 levels.
+* Land: CLM 5.0 BGC-CROP version, same grid as CAM.
+* Sea Surface Temperature: specified daily 0.25 degree from AVHRR.
+* CICE: coverage specified in SST file, the rest prognostic.
+* MOSART river model.
+* Aerosols, greenhouse gases, volcanic forcing: from CESM when available.
+* Model State: PS, T, U, V, Q, CLDLIQ, CLDICE, stored in CAM "initial" files.
+
+esp\ **YYYYMM**\
+   9.  Diags\_NTrS\_\ **YYYY-MM**\ .tgz 
+         Observation space diagnostic pictures for month long time series and monthly summary vertical profiles
+         of the RMSE, bias, and total spread of the model estimates of the observations
+         relative to the actual observations.
+         These are derived from the "obs_seq_final" files (see below)
+         using DART's obs_diag.f90 program and Matlab scripts.
+         The existing files illustrate the product fkor 3 regions::
+           Northern hemisphere: latitude > 20
+           Tropics: -20 < latitude < 20
+           Southern hemisphere: latitude < -20 
+   10. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
+         Files containing the actual observations and the ensemble of model estimates
