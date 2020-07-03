@@ -34,13 +34,13 @@ PRODUCT                                    Component  General Content
 =========================================  =========  ===============
 CESM Flux Coupler                          cpl7       Gridded data in the form that can be fed directly to CESM in "data atmosphere" (DATM) mode.  (picture from ESP talk)
 CESM Atmosphere                            atm        CAM6.0 Gridded data.
-External System Processing                 esp        DART Gridded and observation space data (ensemble model estimates of the observations at the obs locations).
+External System Processing                 esp        DART gridded and observation space data (model estimates of the observations at the obs locations).
 CESM Land Model                            lnd        CLM5.0 Gridded data
 CESM Restart Files including Initial Files all        Gridded data for all active CESM components.
 =========================================  =========  ===============
 
-Conventions
-  :**YYYY or YY**:   the year of the data
+The meaning of file and directory name parts, which appear in the description below this table.
+  :**YYYY or YY**:   the year of the data (or last 2 digits)
   :**MM**:           the month of the data
   :**DD**:        day of the month
   :**SSSSS**:        seconds of the day
@@ -67,53 +67,57 @@ Model:
 * MOSART river model.
 * Aerosols, greenhouse gases, volcanic forcing: from CESM; historical data through 2014, CMIP6 scenarios after that.
 
-
 .. _DART
 DART: The Data Assimilation Research Testbed options enabled:
 
 * ensemble adjustment Kalman filter
 * enhanced adaptive inflation (reference DART page or el Gharamti 2019)
-* horizontal and vertical localization of observations
+* horizontal and vertical localization of observations (0.30 radian full radius Gaspari-Cohn)
 * 80 members
 * sampling error correction
 * Model State: PS, T, U, V, Q, CLDLIQ, CLDICE, stored in CAM "initial" files.
+* **? add a pared down version of input.nml at the end?**
 
 .. _observations
 Observations
    We use wind and temperature observations from airplanes, radiosondes, and satellites,
    and GPS refractivity observations (basically, density).
    There are several million observations per day.
-.. picture?
+* **picture?**
 
 ============
 Data sets
 ============
 
-The ds345.0 site has a table with the following PRODUCTS.
+The ds345.0 site has a table with the following PRODUCTS, which are the section headers here.  The item within each section starting with a CESM "component" (e.g. "cpl\ **INST**\ ) represents a set of subdirectories in the RDA which contain the data files.  Files and directories with **INST** contain data for one member.  For the others **INST** is not relevant.
 
 CESM Flux Coupler (cpl7) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. The '\ ' line resets some mode so that 'cpl' below will not be in italicized bold.
+
 * Use for hindcasts of surface components: CLM, POP(MOM), CICE, MOSART, CISM, WW3 including data assimilation experiments via CESM's Data Atmosphere mode (DATM).
 * 1 year, 1 member (\ **INST**\ ) per file.
 * The date frequency varies among files as appropriate.
-* cpl\ **INST**\
-   1. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1d.YYYY**\ .nc.gz
-   2. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1h.YYYY**\ .nc.gz
-   3. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1hi.YYYY**\ .nc.gz
-   4. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x3h.YYYY**\ .nc.gz
-   5. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.hr2x.YYYY**\ .nc.gz
-(note; file names can be sorted by clicking the "File Name" column header)
+\ 
+cpl\ **INST**
+   1. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1d.YYYY**\ .nc.gz
+   2. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1h.YYYY**\ .nc.gz
+   3. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1hi.YYYY**\ .nc.gz
+   4. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x3h.YYYY**\ .nc.gz
+   5. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.hr2x.YYYY**\ .nc.gz
+   6. (NOTE; file names can be sorted by clicking the "File Name" column header)
 
 CESM Atmosphere (CAM6.0) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 * The full ensemble ("allinst") of model states from the end of the hindcast ("forecast"), possibly inflated by DART's adaptive inflation algorithm ("preassim").
 * They are available at 00Z every Monday, with extra dates at the beginning and near the end of each month.
 * The ensemble means of these ensembles are available in "External System Processing (DART) Files".
-# The files contained in each tar file are NetCDF, with CESM gridded data.
-* atm\ **YYYYMM**
-    f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.preassim.\ **YYYY-MM-DD-SSSSS**\ .tar
-    OR
-    f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.forecast.\ **YYYY-MM-DD-SSSSS**\ .tar
+* The files contained in each tar file are NetCDF, with CESM gridded data.
+\ 
+atm\ **YYYYMM**
+    * f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.\ **preassim**\ .YYYY-MM-DD-SSSSS.tar
+    * OR
+    * f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.\ **forecast**\ .YYYY-MM-DD-SSSSS.tar
 
 External System Processing (DART) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -126,8 +130,8 @@ To decode the file types:
    :output:   = posterior = "analysis" = model state after the assimilation.
    :priorinf: the spatially and temporally varying inflation values
                  used to inflate the ensemble.
-
-esp\ **YYYYMM**\
+\ 
+esp\ **YYYYMM**
    1.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
    2.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_sd.\ **YYYY-MM**\ .tar
    3.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
@@ -136,7 +140,7 @@ esp\ **YYYYMM**\
    6.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_sd.\ **YYYY-MM**\ .tar
    7.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_mean.\ **YYYY-MM**\ .tar
    8.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_sd.\ **YYYY-MM**\ .tar
-   9.  Diags\_NTrS\_\ **YYYY-MM**\ .tgz
+   9.  \Diags\_NTrS\_\ **YYYY-MM**\ .tgz
          Observation space diagnostic pictures for month long time series and monthly summary vertical profiles
          of the RMSE, bias, and total spread of the model estimates of the observations
          relative to the actual observations.
@@ -146,7 +150,8 @@ esp\ **YYYYMM**\
            Northern hemisphere: latitude > 20
            Tropics: -20 < latitude < 20
            Southern hemisphere: latitude < -20 
-   10. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
+         Other regions can be defined and these files reprocessed.
+   10. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
          Files containing the actual observations and the ensemble of model estimates
          of the observations.  There is 1 file at each assimilation time.
          These are binary files which can be processed by obs_diag.f90 into NetCDF files,
@@ -157,18 +162,25 @@ esp\ **YYYYMM**\
 CESM Land Model (CLM5.0) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 CLM history files, each containing a year of output from 1 member (\ **INST**\ ) with variables grouped as follows.
-   h0 = 'TSA','ER','EFLX_LH_TOT','HR'
-   h1 = 'CPHASE', 'GPP', 'GRAINC_TO_FOOD', 'GSSHALN', 'GSSUNLN', 'NPP', 'NPP_NUPTAKE', 'PLANT_NDEMAND', 'QVEGT', 'TLAI'
+
+*   h0 = 'TSA','ER','EFLX_LH_TOT','HR'
+*   h1 = 'CPHASE', 'GPP', 'GRAINC_TO_FOOD', 'GSSHALN', 'GSSUNLN', 'NPP', 'NPP_NUPTAKE', 'PLANT_NDEMAND', 'QVEGT', 'TLAI'
 NOTE; 2011 may have these variables grouped differently in the files, and also different variables.
-lnd\ **INST**\
-   f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h0.\ **YYYY**\ .nc.gz
-   f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h1.\ **YYYY**\ .nc.gz
+
+lnd\ **INST**
+
+0.   f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h0.\ **YYYY**\ .nc.gz
+1.   f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h1.\ **YYYY**\ .nc.gz
 
 CESM Restart Files including Initial Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-All the file types required to (re)start a single instance CAM6 hindcast.  Some of the files have been compressed using gzip.  Any sized ensemble (up to 80) can be selected from this set.
-rest\ **YYYY-MM**\
-   f.e21.FHIST_BGC.f09_025.CAM6assim.011.\ **INST**\.alltypes.\ **YYYY-MM-DD-SSSSS**\ .tar
+* All the file types required to (re)start a single instance CAM6 hindcast.  
+* Some of the files have been compressed using gzip.  
+* Any sized ensemble (up to 80) can be selected from this set.
+\ 
+rest\ **YYYY-MM**
+
+*   f.e21.FHIST_BGC.f09_025.CAM6assim.011.\ **INST**\.alltypes.\ **YYYY-MM-DD-SSSSS**\ .tar
 
 ============
 Use Cases
