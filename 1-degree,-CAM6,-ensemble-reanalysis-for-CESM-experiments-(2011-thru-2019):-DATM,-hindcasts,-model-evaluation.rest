@@ -45,7 +45,7 @@ The meaning of file and directory name parts, which appear in the description be
   :**INST**:        the instance (CESM terminology) or ensemble member, from 1,...,80, usually padded with 0s to 4 digits.
   :**.tar**:        file can be unpacked with 'tar -x -f file_name.tar' or individual files in file_name.tar can be extracted.
   :**.tgz**:        file should be unpacked using 'tar -x -z -f file_name.tgz',
-  :**.gz****:        file should be decompressed using 'gunzip file_name.gz',
+  :**.gz**:        file should be decompressed using 'gunzip file_name.gz',
       
 ..
    The rst internal linking doesn't work in github wiki.
@@ -130,32 +130,32 @@ To decode the file types:
                  used to inflate the ensemble.
 \ 
 esp\ **YYYYMM**
-   1.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
-   2.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_sd.\ **YYYY-MM**\ .tar
-   3.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
-   4.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
-   5.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_mean.\ **YYYY-MM**\ .tar
-   6.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_sd.\ **YYYY-MM**\ .tar
-   7.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_mean.\ **YYYY-MM**\ .tar
-   8.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_sd.\ **YYYY-MM**\ .tar
-   9.  \Diags\_NTrS\_\ **YYYY-MM**\ .tgz
-         Observation space diagnostic pictures for month long time series and monthly summary vertical profiles
-         of the RMSE, bias, and total spread of the model estimates of the observations
-         relative to the actual observations.
-         These are derived from the "obs_seq_final" files (see below)
-         using DART's obs_diag.f90 program and Matlab scripts.
-         The existing files illustrate the product for 3 regions::
+   1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
+   2.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_sd.\ **YYYY-MM**\ .tar
+   3.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
+   4.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
+   5.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_mean.\ **YYYY-MM**\ .tar
+   6.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_sd.\ **YYYY-MM**\ .tar
+   7.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_mean.\ **YYYY-MM**\ .tar
+   8.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_sd.\ **YYYY-MM**\ .tar
+   9.  Diags\_NTrS\_\ **YYYY-MM**\ .tgz
+       Observation space diagnostic pictures for month long time series and monthly summary vertical profiles
+       of the RMSE, bias, and total spread of the model estimates of the observations
+       relative to the actual observations.
+       These are derived from the "obs_seq_final" files (see below)
+       using DART's obs_diag.f90 program and Matlab scripts.
+       The existing files illustrate the product for 3 regions::
            Northern hemisphere: latitude > 20
            Tropics: -20 < latitude < 20
            Southern hemisphere: latitude < -20 
-         Other regions can be defined and these files reprocessed.
-   10. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
-         Files containing the actual observations and the ensemble of model estimates
-         of the observations.  There is 1 file at each assimilation time.
-         These are binary files which can be processed by obs_diag.f90 into NetCDF files,
-         which are further processed and displayed using DART's Matlab scripts.
-         Different regions than those used to generate Diags_NTrS_\ **YYYY-MM**\ .tgz
-         can be specified when running obs_diag.f90.
+       Other regions can be defined and these files reprocessed.
+   10. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
+       Files containing the actual observations and the ensemble of model estimates
+       of the observations.  There is 1 file at each assimilation time.
+       These are binary files which can be processed by obs_diag.f90 into NetCDF files,
+       which are further processed and displayed using DART's Matlab scripts.
+       Different regions than those used to generate \Diags_NTrS_\ **YYYY-MM**\ .tgz
+       can be specified when running obs_diag.f90.
 
 CESM Land Model (CLM5.0) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -167,8 +167,8 @@ NOTE; 2011 may have these variables grouped differently in the files, and also d
 
 lnd\ **INST**
 
-0.   f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h0.\ **YYYY**\ .nc.gz
-1.   f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h1.\ **YYYY**\ .nc.gz
+0.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h0.\ **YYYY**\ .nc.gz
+1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\.h1.\ **YYYY**\ .nc.gz
 
 CESM Restart Files including Initial Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -178,7 +178,7 @@ CESM Restart Files including Initial Files
 \ 
 rest\ **YYYY-MM**
 
-*   f.e21.FHIST_BGC.f09_025.CAM6assim.011.\ **INST**\.alltypes.\ **YYYY-MM-DD-SSSSS**\ .tar
+*  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.\ **INST**\.alltypes.\ **YYYY-MM-DD-SSSSS**\ .tar
 
 ============
 Use Cases
@@ -204,20 +204,20 @@ contains a set of files
 which can be used to (re)start a single instance (member) hindcast
 usign CAM6 andor other COMPSET.:
 
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_\ **INST**\ .i.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_\ **INST**\ .rs.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.docn_\ **INST**\ .rs1.\ **YYYY-MM-DD-SSSS**\ .bin
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .rh1.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .rh0.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .h1.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .h0.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.cice_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.mosart_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.mosart_\ **INST**\ .rh0.\ **YYYY-MM-DD-SSSS**\ .nc
-* f.e21.FHIST_BGC.f09_025.CAM6assim.011.mosart_\ **INST**\ .h0.2019-09.nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_\ **INST**\ .i.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_\ **INST**\ .rs.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.docn_\ **INST**\ .rs1.\ **YYYY-MM-DD-SSSS**\ .bin
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .rh1.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .rh0.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .h1.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.clm2_\ **INST**\ .h0.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cice_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc.gz
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.mosart_\ **INST**\ .r.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.mosart_\ **INST**\ .rh0.\ **YYYY-MM-DD-SSSS**\ .nc
+* \f.e21.FHIST_BGC.f09_025.CAM6assim.011.mosart_\ **INST**\ .h0.2019-09.nc
 
 The files represent the CESM Earth system at the time
 in the file name, but, of course, could be used to start hindcasts
@@ -248,8 +248,11 @@ These (ensemble mean) increments can be calculated
 by taking the difference of 2 files (with the same date) extracted from
 [internal link]
 "External System Processing (DART) Files: esp\ **YYYYMM**\ "\:
-   1.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
-   3.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
+
+1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
+
+3.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
+
 "Preassim" is replaced by "forecast" in the later years.
 They are equivalent for the ensemble means.
 
