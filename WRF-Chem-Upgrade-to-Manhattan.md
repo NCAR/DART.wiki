@@ -116,7 +116,7 @@ Checkout DART/WRF-Chem branch "**__chem_upgrade__**" from Github repo
 ## 3. Get Test data from Globus
 
 * Login to https://www.globus.org/
-* Search for Endpoint “WRF/CHEM test data files” shared from the NCAR Data Sharing Service
+* Search for Endpoint “WRF/CHEM test data files”
 * Download data files (includes test input data for the tutorial, and sample output data for the tutorial to compare results)
 
 **NOTE:** the Globus endpoint is purged every 45 days. If you happen to be unlucky enough to find that the Endpoint is empty, please send email to dart@ucar.edu reminding us to restore the purged files.
