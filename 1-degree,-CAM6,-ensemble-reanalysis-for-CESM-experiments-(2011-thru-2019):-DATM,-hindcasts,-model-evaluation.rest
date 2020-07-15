@@ -50,12 +50,12 @@ The meaning of file and directory name parts, which appear in the description be
 ..
    The rst internal linking doesn't work in github wiki.
    The "CAM6" is highlighted like a link, but clicking it does not take me there.
-   The link location is
-   https://github.com/NCAR/DART/wiki/1-degree%2C-CAM6%2C-ensemble-reanalysis-for-CESM-experiments-%282011-thru-2019%29%3A-DATM%2C-hindcasts%2C-model-evaluation/_edit#cam6
+   That's because the target is not rendered into an html target.
+   This is a long-standing defect in github wiki rst handling.
 
-.. _CAM6:
 
-Model:
+CAM6
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * CESM 2.1 release, also used for CMIP 6.
 * Atmosphere: CAM6.0.34
@@ -66,8 +66,10 @@ Model:
 * MOSART river model.
 * Aerosols, greenhouse gases, volcanic forcing: from CESM; historical data through 2014, CMIP6 scenarios after that.
 
-## .. _DART
-_`DART`: The Data Assimilation Research Testbed options enabled:
+DART
+^^^^^^
+
+The Data Assimilation Research Testbed options enabled:
 
 * ensemble adjustment Kalman filter
 * enhanced adaptive inflation (reference DART page or el Gharamti 2019)
@@ -77,8 +79,10 @@ _`DART`: The Data Assimilation Research Testbed options enabled:
 * Model State: PS, T, U, V, Q, CLDLIQ, CLDICE, stored in CAM "initial" files.
 * **? add a pared down version of input.nml at the end?**
 
-.. _observations
+
 Observations
+^^^^^^^^^^^^^
+
    We use wind and temperature observations from airplanes, radiosondes, and satellites,
    and GPS refractivity observations (basically, density).
    There are several million observations per day.
@@ -184,12 +188,13 @@ rest\ **YYYY-MM**
 ============
 Use Cases
 ============
+
 Forcing for CESM Surface Components.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The files in "CESM Flux Coupler (cpl7) Files: cpl\ **INST**"
-[internal link here]
-(see above) are ready for use by CESM in DATM mode.
+The files in 
+`CESM Flux Coupler (cpl7) Files`_
+: cpl\ **INST**"
+are ready for use by CESM in DATM mode.
 Each surface component needs a different subset
 of the 5 files (ha2x1d, ha2x1h, ha2x1hi, ha2x3h, hr2x),
 which are available for each year.
@@ -197,11 +202,9 @@ These are often referred to as data "stream files".
 
 Initial Conditions for Hindcasts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Each "alltypes" file
-[internal link here]
-(CESM Restart Files including Initial Files: rest\ **YYYY-MM**)
-contains a set of files
+Each "alltypes" file (
+`CESM Restart Files including Initial Files`_
+: rest\ **YYYY-MM**) contains a set of files
 which can be used to (re)start a single instance (member) hindcast
 usign CAM6 andor other COMPSET.:
 
@@ -226,8 +229,7 @@ on different dates (but those should be in the same season).
 Ensemble hindcasts (and assimilations) can be started by using
 more than one **INST** set.
 
-*NOTE*\ : the CAM initial files (.i.) contain the CAM6 "model state"
-(internal link, or: PS, T, US, VS, Q, CLDLIQ, CLDICE),
+*NOTE*\ : the CAM initial files (.i.) contain the CAM6 "model state" (see `DART`_)
 which has been updated by the assimilation.
 The CAM6 restart file (.r.) has not been updated,
 so it is slightly inconsistent with the initial file.
@@ -246,9 +248,10 @@ In addition to evaluating CAM6's performance directly against the observations,
 it is often useful to examine the "increments" added to the model state variables
 by the assimilation process, also called "innovations".
 These (ensemble mean) increments can be calculated
-by taking the difference of 2 files (with the same date) extracted from
-[internal link]
-"External System Processing (DART) Files: esp\ **YYYYMM**\ "\:
+by taking the difference of 2 files (with the same date) extracted from "
+`External System Processing (DART) Files`_
+: esp\ **YYYYMM**\ "\:
+
 
 1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
 
@@ -264,9 +267,9 @@ These mean increments are available every 6 hours for 9 years.
 
 If you're interested in the increments applied to each ensemble member,
 those can be calculated on a weekly basis, but require a bit more work.
-The full ensemble of the forecast files is in
-[internal link?]
-"CESM Atmosphere (CAM6.0) Files: atm\ **YYYYMM**\ : "
+The full ensemble of the forecast files is in "
+`CESM Atmosphere (CAM6.0) Files`_
+: atm **YYYYMM** : "
     * f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.\ **forecast**\ .YYYY-MM-DD-SSSSS.tar
 Note that only the files labeled "forecast" should be used for this purpose,
 because the "preassim" files contain fields that have been "inflated",
@@ -282,8 +285,9 @@ Comparison of Ensemble Spread of the Reanalysis and Other Large Ensembles.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ensemble spread ("sd" = standard deviation) resulting from these assimilations
-can be directly seen in the files in [internal link]
-"External System Processing (DART) Files: esp\ **YYYYMM** :"
+can be directly seen in the files in "
+`External System Processing (DART) Files`_
+: esp **YYYYMM** :"
    4.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
 
 This spread is the result of the balance between the model's 6 hour error growth
