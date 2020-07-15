@@ -6,8 +6,8 @@ This page describes the data sets available in
 Register if you need to, then "Go to" 345.0.  Then the "Data Access" tab.
 
 They are the result of a multiyear ensemble reanalysis using
-DART_ as the assimilation software to assimilate several million observations_
-per day into CAM6_.
+DART_ as the assimilation software to assimilate several million observations_ 
+per day into CAM6_ .
 This results in 80, equally likely, CESM states
 consistent with the actual weather and CAM6 physics.
 
@@ -53,7 +53,8 @@ The meaning of file and directory name parts, which appear in the description be
    The link location is
    https://github.com/NCAR/DART/wiki/1-degree%2C-CAM6%2C-ensemble-reanalysis-for-CESM-experiments-%282011-thru-2019%29%3A-DATM%2C-hindcasts%2C-model-evaluation/_edit#cam6
 
-.. _CAM6
+.. _CAM6:
+
 Model:
 
 * CESM 2.1 release, also used for CMIP 6.
@@ -65,8 +66,8 @@ Model:
 * MOSART river model.
 * Aerosols, greenhouse gases, volcanic forcing: from CESM; historical data through 2014, CMIP6 scenarios after that.
 
-.. _DART
-DART: The Data Assimilation Research Testbed options enabled:
+## .. _DART
+_`DART`: The Data Assimilation Research Testbed options enabled:
 
 * ensemble adjustment Kalman filter
 * enhanced adaptive inflation (reference DART page or el Gharamti 2019)
