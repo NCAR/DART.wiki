@@ -16,7 +16,7 @@
 <tr><td width=40%>git&nbsp;checkout&nbsp;[branch]&nbsp;--&nbsp;[file]</td> 
     <td>checkout specific files from this branch into the branch you currently have checked out</td>
 </tr>
-<tr><td>git&nbsp;fetch&nbsp;[remote]&nbsp;[branch]<br>
+<tr><td>git&nbsp;fetch&nbsp;[remote]<br>
         git checkout [branch]</td> 
     <td>create a local branch from a branch on the remote repo</td>
 </tr>
@@ -240,7 +240,7 @@ It is possible to combine these two steps into a single git command, which is ca
 
 <table width=100%>
 <tr><td>(Two steps: fetch then merge)</td><td>(Single step: combines a fetch and a merge)</td></tr>
-<tr><td> git fetch [remote] [branch]</td><td>git pull -s recursive -Xpatience [remote] [branch]</td></tr>
+<tr><td> git fetch [remote]</td><td>git pull -s recursive -Xpatience [remote] [branch]</td></tr>
 <tr><td> git merge -s recursive -Xpatience [remote]/[branch]</td></tr>
 </table>
 
