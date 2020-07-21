@@ -20,9 +20,11 @@ consistent
 * The ensemble provides realistic variability; the ensemble spreads embody the uncertainties in the model and the observations.
 * This unique combination of a large ensemble and long time span can be used in many novel ways.
 * These include:
+
   + realistic atmospheric forcing of all surface components in ensemble simulations and assimilations, with justifiable variability.
   + real world initial conditions for CAM (CLM, CICE, and MOSART?) ensembles with justifiable spread.
   + model improvement through direct comparison with observations in all seasons through 9 years.
+
 * The data have been packaged in convenient units of data (file sizes) for easy download.
 * The files are organized by CESM component (cpl, atm, esp, ...).
 * These appear on the RDA web page as the following PRODUCTS.
@@ -83,9 +85,11 @@ The Data Assimilation Research Testbed options enabled:
 Observations
 ^^^^^^^^^^^^^
 
-   We use wind and temperature observations from airplanes, radiosondes, and satellites,
-   and GPS refractivity observations (basically, density).
-   There are several million observations per day.
+We use wind and temperature observations from airplanes, radiosondes, and satellites,
+and GPS refractivity observations (basically, density).
+There are several million observations per day.
+
+* **refer to input.nml?**  Or list obs_types here?
 * **picture?**
 
 ============
@@ -103,15 +107,17 @@ CESM Flux Coupler (cpl7) Files
 * The date frequency varies among files as appropriate.
 \ 
 cpl\ **INST**
-   1. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1d.YYYY**\ .nc.gz
-   2. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1h.YYYY**\ .nc.gz
-   3. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1hi.YYYY**\ .nc.gz
-   4. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x3h.YYYY**\ .nc.gz
-   5. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.hr2x.YYYY**\ .nc.gz
-   6. (NOTE; file names can be sorted by clicking the "File Name" column header)
+
+1. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1d.YYYY**\ .nc.gz
+2. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1h.YYYY**\ .nc.gz
+3. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x1hi.YYYY**\ .nc.gz
+4. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.ha2x3h.YYYY**\ .nc.gz
+5. \f.e21.FHIST_BGC.f09_025.CAM6assim.011.cpl_\ **INST.hr2x.YYYY**\ .nc.gz
+6. (NOTE; file names can be sorted by clicking the "File Name" column header)
 
 CESM Atmosphere (CAM6.0) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 * The full ensemble ("allinst") of model states from the end of the hindcast ("forecast"), possibly inflated by DART's adaptive inflation algorithm ("preassim").
 * They are available at 00Z every Monday, with extra dates at the beginning and near the end of each month.
 * The ensemble means of these ensembles are available in "External System Processing (DART) Files".
@@ -126,41 +132,44 @@ External System Processing (DART) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 The data is available every 6 hours within month-long files.  The NetCDF files in 1.-8. are on the CAM6 grid.  They contain only the model state and associated meta_data.
 To decode the file types:
-   :mean:     ensemble mean
-   :sd:       standard deviation (ensemble spread)
-   :forecast: = prior = model state after the hindcast and before assimilation
-   :preassim: = prior = "forecast" after inflation has been applied to the ensemble.  **NOTE**\ : the forecast mean is equivalent to the preassim mean because the inflation preserves the ensemble mean.
-   :output:   = posterior = "analysis" = model state after the assimilation.
-   :priorinf: the spatially and temporally varying inflation values
-                 used to inflate the ensemble.
+:mean:     ensemble mean
+:sd:       standard deviation (ensemble spread)
+:forecast: = prior = model state after the hindcast and before assimilation
+:preassim: = prior = "forecast" after inflation has been applied to the ensemble.  **NOTE**\ : the forecast mean is equivalent to the preassim mean because the inflation preserves the ensemble mean.
+:output:   = posterior = "analysis" = model state after the assimilation.
+:priorinf: the spatially and temporally varying inflation values to inflate the ensemble.
 \ 
 esp\ **YYYYMM**
-   1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
-   2.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_sd.\ **YYYY-MM**\ .tar
-   3.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
-   4.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
-   5.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_mean.\ **YYYY-MM**\ .tar
-   6.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_sd.\ **YYYY-MM**\ .tar
-   7.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_mean.\ **YYYY-MM**\ .tar
-   8.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_sd.\ **YYYY-MM**\ .tar
-   9.  Diags\_NTrS\_\ **YYYY-MM**\ .tgz
-       Observation space diagnostic pictures for month long time series and monthly summary vertical profiles
-       of the RMSE, bias, and total spread of the model estimates of the observations
-       relative to the actual observations.
-       These are derived from the "obs_seq_final" files (see below)
-       using DART's obs_diag.f90 program and Matlab scripts.
-       The existing files illustrate the product for 3 regions::
-           Northern hemisphere: latitude > 20
-           Tropics: -20 < latitude < 20
-           Southern hemisphere: latitude < -20 
-       Other regions can be defined and these files reprocessed.
-   10. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
-       Files containing the actual observations and the ensemble of model estimates
-       of the observations.  There is 1 file at each assimilation time.
-       These are binary files which can be processed by obs_diag.f90 into NetCDF files,
-       which are further processed and displayed using DART's Matlab scripts.
-       Different regions than those used to generate \Diags_NTrS_\ **YYYY-MM**\ .tgz
-       can be specified when running obs_diag.f90.
+
+1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
+2.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_sd.\ **YYYY-MM**\ .tar
+3.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
+4.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
+5.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_mean.\ **YYYY-MM**\ .tar
+6.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_output_priorinf_sd.\ **YYYY-MM**\ .tar
+7.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_mean.\ **YYYY-MM**\ .tar
+8.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.rh.cam_preassim_priorinf_sd.\ **YYYY-MM**\ .tar
+9.  Diags\_NTrS\_\ **YYYY-MM**\ .tgz
+
+    Observation space diagnostic pictures for month long time series and monthly summary vertical profiles
+    of the RMSE, bias, and total spread of the model estimates of the observations
+    relative to the actual observations.
+    These are derived from the "obs_seq_final" files (see below)
+    using DART's obs_diag.f90 program and Matlab scripts.
+    The existing files illustrate the product for 3 regions::
+        Northern hemisphere: latitude > 20
+        Tropics: -20 < latitude < 20
+        Southern hemisphere: latitude < -20 
+    Other regions can be defined and these files reprocessed.
+
+10. f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_obs_seq_final.\ **YYYY-MM**\ .tgz
+
+    Files containing the actual observations and the ensemble of model estimates
+    of the observations.  There is 1 file at each assimilation time.
+    These are binary files which can be processed by obs_diag.f90 into NetCDF files,
+    which are further processed and displayed using DART's Matlab scripts (or your preferred software).
+    Different regions than those used to generate \Diags_NTrS_\ **YYYY-MM**\ .tgz
+    can be specified when running obs_diag.f90.
 
 CESM Land Model (CLM5.0) Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -252,7 +261,6 @@ by taking the difference of 2 files (with the same date) extracted from "
 `External System Processing (DART) Files`_
 : esp\ **YYYYMM**\ "\:
 
-
 1.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.e.cam_preassim_mean.\ **YYYY-MM**\ .tar
 
 3.  \f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_mean.\ **YYYY-MM**\ .tar
@@ -270,13 +278,15 @@ those can be calculated on a weekly basis, but require a bit more work.
 The full ensemble of the forecast files is in "
 `CESM Atmosphere (CAM6.0) Files`_
 : atm **YYYYMM** : "
-    * f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.\ **forecast**\ .YYYY-MM-DD-SSSSS.tar
+
+* f.e21.FHIST_BGC.f09_025.CAM6assim.011.cam_allinst.e.\ **forecast**\ .YYYY-MM-DD-SSSSS.tar
+
 Note that only the files labeled "forecast" should be used for this purpose,
 because the "preassim" files contain fields that have been "inflated",
 which makes them non-physical.
 It's possible to deflate them, but that's beyond the scope of this document.
 The corresponding ensemble of "output" files
-is in a restart file set's cam_\ **INST**\ .i. files in `Initial Conditions for Hindcasts`_ .
+is in a restart file set's cam\_ **INST**\ .i. files in `Initial Conditions for Hindcasts`_ .
 These files can't be differenced directly, due to the differing contents,
 so the fields of interest need to be extracted,
 or both files read by some program and the contents differenced.
@@ -288,7 +298,8 @@ The ensemble spread ("sd" = standard deviation) resulting from these assimilatio
 can be directly seen in the files in "
 `External System Processing (DART) Files`_
 : esp **YYYYMM** :"
-   4.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
+
+4.  f.e21.FHIST_BGC.f09_025.CAM6assim.011.dart.i.cam_output_sd.\ **YYYY-MM**\ .tar
 
 This spread is the result of the balance between the model's 6 hour error growth
 and the constraining influence of the available observations.
