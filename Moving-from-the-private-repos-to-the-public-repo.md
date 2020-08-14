@@ -34,10 +34,10 @@ origin      git@github.com:<youramehere>/DART_development.git (push)
 ```
 and the following **public** remotes:
 ```
-mypublic    git@github.com:<yournamehere>/DART.git (fetch)
-mypublic    git@github.com:<yournamehere>/DART.git (push)
 public      git@github.com:NCAR/DART.git (fetch)
 public      git@github.com:NCAR/DART.git (push)
+mypublic    git@github.com:<yournamehere>/DART.git (fetch)
+mypublic    git@github.com:<yournamehere>/DART.git (push)
 ```
 
 You have two options:
