@@ -9,6 +9,8 @@ The current situation: Some people have forked or cloned the private repositorie
 We need to redefine their remotes to reference the public repository and update their 'remote-tracking branches' to reference the
 new public repository.
 
+### The rest of this document presumes you have a 'master' branch on a repository that you would like to track the new public 'master' branch of DART.
+
 ## The goal.
 
 In the end, we recommend that you have two remotes, one referring to your fork ('origin') and one referring to the NCAR repository ('upstream').
@@ -52,7 +54,7 @@ git remote rename public    upstream
 
 The following instructions will update the local git Index. The `[--prune]` argument is optional and will cause git to delete any _remote_ branches that are present locally but have been deleted on the remote repository. Let me be clear ... it does not delete the _local_ branch, just the _remotes/remote/branch_ branch from your local git Index.
 
-This also presumes you have a clean master branch that you would like to now set to track the new public master branch of DART.
+This also presumes you have a clean master branch.
 
 ```
 git fetch origin   [--prune]
