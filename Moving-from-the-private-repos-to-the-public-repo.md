@@ -48,8 +48,8 @@ You have two options:
 ```
 git remote rename upstream  dares_private
 git remote rename origin    my_private
-git remote rename mypublic  origin
 git remote rename public    upstream
+git remote rename mypublic  origin
 ```
 
 The following instructions will update the local git Index. The `[--prune]` argument is optional and will cause git to delete any _remote_ branches that are present locally but have been deleted on the remote repository. Let me be clear ... it does not delete the _local_ branch, just the _remotes/remote/branch_ branch from your local git Index.
