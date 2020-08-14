@@ -18,7 +18,51 @@ In the end, we recommend that you have two remotes, one referring to your fork (
 | upstream    | git@github.com:NCAR/DART.git   <br /> https://github.com/NCAR/DART.git |
 | origin      | git@github.com:<your_username>/DART.git <br /> https://github.com/<your_username>/DART.git |   
 
-### Update an existing branch to use the new remote:
+If you do not already have a fork of [the public DART repository](https://github.com/NCAR/DART), you should do so now.
+We can modify the remotes on your local machine to reference this new public fork.
+
+***
+
+Suppose you started out with the following **private** remotes:
+```
+upstream    git@github.com:NCAR/DART_development.git (fetch)
+upstream    git@github.com:NCAR/DART_development.git (push)
+origin	    git@github.com:<yournamehere>/DART_development.git (fetch)
+origin      git@github.com:<youramehere>/DART_development.git (push)
+```
+and the following **public** remotes:
+```
+mypublic    git@github.com:<yournamehere>/DART.git (fetch)
+mypublic    git@github.com:<yournamehere>/DART.git (push)
+public      git@github.com:NCAR/DART.git (fetch)
+public      git@github.com:NCAR/DART.git (push)
+```
+
+You have two options:
+1. reassign the 'remote-tracking' feature so that existing branches track `public` or `mypublic` (usually `mypublic`) - or -
+2. rename the remotes to stay consistent with current practices and documentation and **then** reassign the 'remote-tracking' feature of the desired branches.
+
+### To rename the branches to be consistent with DART recommendations:
+```
+git remote rename upstream  dares_private
+git remote rename origin    my_private
+git remote rename mypublic  origin
+git remote rename public    upstream
+```
+
+The following instructions will update the local git Index. The `[--prune]` argument is optional and will cause git to delete any _remote_ branches that are present locally but have been deleted on the remote repository. Let me be clear ... it does not delete the _local_ branch, just the _remotes/remote/branch_ branch from your local git Index.
+
+This also presumes you have a clean master branch that you would like to now set to track the new public master branch of DART.
+
+```
+git fetch origin   [--prune]
+git fetch upstream [--prune]
+git checkout master
+git merge -Xpatience upstream/master
+git branch master --set-upstream-to origin/master
+```
+
+### Update an existing branch to use a new remote:
 
 ```
 git branch branch_name --set-upstream-to your_new_remote/branch_name
