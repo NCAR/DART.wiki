@@ -35,6 +35,8 @@
 <tr><td>git commit </td>
     <td>Actually commits the files to your repo</td>
 </tr>
+<tr><td>git push [remote] [localbranch]:[destinationbranch]</td>
+    <td>If your local branch name is not the same as the destination branch name. If you have multiple repositories and each one has a master, it's hard to keep track. So my local branches have names like 'dev_master', or 'public_master' but the GitHub repo name is just 'master' because they are in different repositories. TMI?</td>
 </table>
 
 ## Differencing
