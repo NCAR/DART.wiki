@@ -22,7 +22,7 @@ When I built it, it required knowing where the HDF5 and netCDF libraries were lo
 you could optionally specify a location to LAPACK if that was already installed. Essentially,
 you edited the `build/Makefile.local` file as per the instructions in the file, ran the _rttov_compile.sh_
 script and let it build for a few minutes. In the end, the runtime output was:
-
+```
 ...
 make[1]: Leaving directory '/glade/work/thoar/rttov/12.3/src/gui'
 
