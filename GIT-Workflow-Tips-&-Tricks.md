@@ -37,6 +37,8 @@
 </tr>
 <tr><td>git push [remote] [localbranch]:[destinationbranch]</td>
     <td>If your local branch name is not the same as the destination branch name. If you have multiple repositories and each one has a master, it's hard to keep track. So my local branches have names like 'dev_master', or 'public_master' but the GitHub repo name is just 'master' because they are in different repositories. TMI?</td>
+<tr><td>git branch -rd [remotename]/[branch]</td>
+    <td>removes the 'remote-tracking' branch on your local git repository. This does nothing to the version on GitHub, nor to the _actual_ branchg on your local git repository.</td></tr>
 </table>
 
 ## Differencing
