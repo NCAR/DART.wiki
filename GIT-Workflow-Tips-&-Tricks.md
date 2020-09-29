@@ -130,6 +130,31 @@ To get the string to use for other remote repositories, go to github and click o
          copy changes from that repo to your currently checked out copy</td></tr>
 </table>
 
+### Determining which branch is tracking which remote
+
+At some point, you get a bunch of branches from different remotes and you need to untangle the mess.
+I found myself in this mess:
+
+```
+0[1242] cisl-minnetonka:~/git/DART_public % git branch -a | grep master
+  clean_master
++ dares_private_master
+* public_master
+  upstream_master
+  remotes/dares_private/master
+  remotes/my_private/master
+  remotes/origin/master
+  remotes/upstream/master
+```
+
+and wondered how do I know which branch is supposed to be tracking what remote?
+The good folks at Stackoverflow provided most of the answer:
+
+```
+0[1243] cisl-minnetonka:~/git/DART_public % git branch -vv | grep clean_master
+  clean_master                6d344f7d0 [upstream/master: ahead 51, behind 36] Adding the content from public PR 56
+```
+
 
 ***
 ### Someone created a new branch and pushed it to the NCAR/DART_development repository.  How do I add it to my fork of the repo, and work on it on my laptop?
