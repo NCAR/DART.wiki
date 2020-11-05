@@ -1,3 +1,24 @@
+## Preface
+
+We strongly encourage people to learn the fundamentals before attempting the big problem.
+Before running the WRF-DART tutorial, and certainly before you attempt to run WRF-DART _beyond_ the WRF-DART tutorial, you should become very familiar with WRF - and with DART - separately.
+
+> I would like to know if the following link is the most updated dart-tutorial and install instructions? 
+
+_**Ed note**: I removed the link because it was not one people should be using in general._
+
+You are asking three different questions.
+1. Installing DART
+1. Running the DART tutorial
+1. (for people who have completed steps 1,2) Running the WRF-DART tutorial
+
+To become familiar with DART:  https://dart.ucar.edu/pages/Getting_Started.html
+
+To run the DART tutorial (HIGHLY RECOMMENDED): https://dart.ucar.edu/pages/Tutorial.html
+
+And then, after you've finished both of those - the tutorial for wrf and dart is `models/wrf/tutorial/README.md` on the Manhattan and master branches of the public NCAR/DART GitHub repository: https://github.com/NCAR/DART
+
+
 ## Running WRF-DART with my own data.
 
 > I have a run of 3 nested domains, so I have all the preprocess data. I am reusing the scripts but adapting them to my system and my work.
