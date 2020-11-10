@@ -21,11 +21,16 @@ The `fossell/DART_development final_wrfchem_upgrade` branch was merged onto the 
 ~~Checkout DART/WRF-Chem branch "**__final_wrfchem_upgrade__**" from Github repo
 [https://github.com/fossell/DART_development](https://github.com/fossell/DART_development)~~
 
-Checkout DART/WRF-Chem branch "**__chem_upgrade__**" from Github repo
-[https://github.com/NCAR/DART_development](https://github.com/NCAR/DART_development)
+~~Checkout DART/WRF-Chem branch "**__chem_upgrade__**" from Github repo
+[https://github.com/NCAR/DART_development](https://github.com/NCAR/DART_development)~~
+
+Checkout "**__chem_upgrade__**" branch from Arthur's Github repository.
+(you will need to contact Arthur and provide your GitHub username to
+be given permission to read his repository)
+[https://github.com/apmizzi/DART_development](https://github.com/apmizzi/DART_development)
 
 ```
->> git clone https://github.com/NCAR/DART_development  dart_wrfchem
+>> git clone https://github.com/apmizzi/DART_development  dart_wrfchem
 >> cd dart_wrfchem
 >> git checkout chem_upgrade
 ```
