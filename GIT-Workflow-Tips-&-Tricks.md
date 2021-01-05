@@ -226,6 +226,10 @@ This method will restore the file - the entire file history will be available vi
 <table width=100%>
 <tr><td width=50%>git log --diff-filter=D --summary</td>
     <td>This command will list all the commits which have deleted files, as well as the files deleted.</td></tr>
+<tr><td width=50%>git log --diff-filter=D --summary "*bisection_subr.f90*"</td>
+    <td>If you know the approximate name of the file and you just want to know the commit that deleted it (or anything that matches the expression).</td></tr>
+<tr><td width=50%>git log --all --full-history -- "*bisection_subr.f90*"</td>
+    <td>This command will list all the commits that pertain to the files that match the expression.</td></tr>
 </table>
 
 The output will look something like
