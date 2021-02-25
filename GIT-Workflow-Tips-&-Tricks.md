@@ -66,6 +66,26 @@
 </tr>
 </table>
 
+I have found that one alias in particular has been very convenient (and works on worktrees):
+<table>
+<tr><td>tcsh</td>
+    <td>alias gitdiff 'git difftool --tool=diffuse --no-prompt \!*'</td></tr>
+<tr><td>sh</td>
+    <td>alias gitdiff='git difftool --tool=diffuse --no-prompt'</td></tr>
+</table>
+
+The uses are fantastic (these are made-up examples):
+
+
+|    |    |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| gitdiff upstream/master                               | Show the differences in every local file (one after another) that is different from the upstream/master. The branch doesn't even have to be 'checked out'.                       | 
+| gitdiff f3e41b7c033 -- [whatever file is interesting] | Show difference in one file from some revision.              |
+| gitdiff Manhattan -- [whatever file is interesting]   | Same ... you can use branch names, lots of other choices     |
+| gitdiff Manhattan                                     | Show the differences in all files that differ from Manhattan |                     
+| gitdiff .                                             | Just the differences from this directory (and below)         |
+
+
 ### git diff allows several algorithms ... 
 TJH: I am trying these to see which one is 'best'.
 These are straight from `man git-diff`
