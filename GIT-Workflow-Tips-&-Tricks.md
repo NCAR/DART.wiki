@@ -9,6 +9,7 @@
 * [Multiple branches locally](#multiple-branches-locally)
 * [Pull Requests](#pull-requests)
 * [Pull Request Cleanup](#pull-request-cleanup)
+* [Nuisance Changes](#nuisance-changes)
 
 ## Useful command-line examples
 
@@ -504,3 +505,21 @@ If this looks good to you, go ahead and
 According to an article on Stackoverflow https://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-branch-locally-and-remotely ... if you have deleted a branch locally and want to remove it from a remote, there is some obtuse syntax:
 
 `git push [REMOTE] :[BRANCHNAME]`
+
+***
+## Nuisance Changes
+
+### Files that are not under version control ... 
+This is easy ... create a .gitignore file and add the filename there. Be careful, if you ignore 'filter`, it will actually ignore the filter directory as well as the file (which is sensible behavior because in *nix, directories are just files too).
+
+### For files that are version controlled ...
+
+This is a tricky one. Because of the differences in compiler support for the 'system' command, and the fact that when we compile _with_ MPI vs _without_, some files change every time you switch compilers or compile with MPI. These are not meaningful changes that should be committed to the repository. Similarly, there are output files for the low-order models that are provided simply to aid in testing and changes to these files are not meaningful and should not be committed. git provides two mechanisms for 'ignoring' 
+https://stackoverflow.com/questions/13630849/git-difference-between-assume-unchanged-and-skip-worktree
+indicates that it might be useful to use the --skip-worktree for things like the `mpi_utilities_mod.f90`. Since I have not explored whether or not these changes survive 'push'es - I am not yet willing to recommend them for general use.
+
+```
+git update-index --skip-worktree
+git update-index --assume-unchanged
+```
+
