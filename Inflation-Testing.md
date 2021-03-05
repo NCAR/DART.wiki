@@ -22,6 +22,42 @@ To recap the input.nml I was using for the inflation testing:
    ...
    forcing = 9.00
 ```
+Put another way:
+```
+diff inf_3_4/input.nml ../work/input.nml
+55c55
+<    obs_sequence_in_name = 'obs_seq.out.inf_test'
+---
+>    obs_sequence_in_name         = "obs_seq.out",
+65c65
+<    inf_flavor = 3, 4
+---
+>    inf_flavor                  = 2,                       0,
+69,75c69,75
+<    inf_initial = 1.1, 1.2
+<    inf_lower_bound = 0.0, 0.0
+<    inf_upper_bound = 1000000.0, 1000000.0
+<    inf_damping = 0.9, 0.9
+<    inf_sd_initial = 0.6, 0.6
+<    inf_sd_lower_bound = 0.5, 0.5
+<    inf_sd_max_change = 1.05, 1.05
+---
+>    inf_initial                 = 1.0,                     1.0,
+>    inf_lower_bound             = 1.0,                     1.0,
+>    inf_upper_bound             = 1000000.0,               1000000.0,
+>    inf_damping                 = 0.9,                     1.0,
+>    inf_sd_initial              = 0.6,                     0.0,
+>    inf_sd_lower_bound          = 0.6,                     0.0,
+>    inf_sd_max_change           = 1.05,                    1.05,
+97c97
+<    cutoff = 0.02
+---
+>    cutoff                          = 0.02,
+133c133
+<    forcing = 9.0
+---
+>    forcing           = 8.00,
+```
 
 There is a duality between the inflation flavor specified as an integer and that specified by a string.
 
