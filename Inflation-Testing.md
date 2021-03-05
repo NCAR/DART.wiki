@@ -99,7 +99,16 @@ inf_flavor     = 'NO_INFLATION',    'RTPS'
 
 ## DART_LAB Matlab vs. Fortran
 
-This section is devoted to comparing the results of the DART_LAB Matlab `private/update_inflate.m` function with the Fortran `adaptive_inflate_mod:update_inflation()` routine.
+This section is devoted to comparing the results of the DART_LAB Matlab `private/update_inflate.m` function with the Fortran `adaptive_inflate_mod:update_inflation()` routine. There is more to inflation than just these routines - there is localization and damping, etc. Those aspects of inflation are _**not**_ being tested.
+
+### Overview
+
+To test the reproducibility of the routines, it is necessary to provide identical input to the functions. The strategy taken is to capture the _input to_ and _results from_ the Fortran routine and write out a small file that can be read into Matlab. Since the algorithms in these routines are not aware of other spatial locations, it is sufficient to test it with the input for one location (all ensemble members and the observation and its variance, etc). These routines also do not test the
+'damping' of the inflation algorithms, so only 1 timestep is needed. 
 
 Coming soon ....
+
+The `adaptive_inflate_mod.f90` has a logical flag to enable the creation of a matlab script that contains the input
+necessary to compare the algorithms in `update_inflation()` and `update_inflate.m`. Since `adaptive_inflate_mod` does not have a namlist, this flag must be hand-edited and compiled in. This file will only write out the file _once_ - the first time the `update_inflation()` function is called.
+
 
