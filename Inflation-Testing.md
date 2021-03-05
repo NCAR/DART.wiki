@@ -16,18 +16,6 @@ DART branches.
  - [test_inflation.csh](files/test_inflation.csh "script that will run inflation tests")
  - [CheckInflation.m](files/CheckInflation.m "Matlab script to check state-space inflation results")
 
-
-There is a duality between the inflation flavor specified as an integer and that specified by a string.
-
- |  character string            | integer |
- |  ----                        |   ---   |
- | 'NO_INFLATION'               |    0    |
- | 'OBS_INFLATION'              |    1    |
- | 'VARYING_SS_INFLATION'       |    2    |
- | 'SINGLE_SS_INFLATION'        |    3    |
- | 'RELAXATION_TO_PRIOR_SPREAD' |    4    |
- | 'ENHANCED_SS_INFLATION'      |    5    |
-
 I chose to use the Lorenz 96 model for the test. I created a single identity observation (-10) and repeated it for 3 cycles - since `time_step_seconds` is 3600 seconds  (i.e. times 0,0 ... 3600,0 ... 7200,0) ran it through _perfect_model_obs_, and then manually biased the observation to force the separation of the observation value and the ensemble. I also changed the model forcing (_pmo_ was run with 8.0, _filter_ with 9.0) for the same reason. I left the cutoff at 0.02 which results in impacting 3 spatial locations (#9,#10,#11). I used the model states that result from running _workshop_setup.csh_ or _quickbuild.csh_.
 
 To recap the input.nml I was using for the inflation testing:
@@ -89,6 +77,25 @@ _test\_inflation.csh_ needs to be modified to refer to the two directories to co
 
 _CheckInflation.m_ compares the netCDF files that have the states as well as the inflation values. It relies on the DART matlab function `Compare_netCDF_files` so the DART `diagnostics/matlab` directory must be part of your _matlabpath_.
 
+### using the character string representation:
+
+There is a duality between the inflation flavor specified as an integer and that specified by a string.
+
+ |  character string            | integer |
+ |  ----                        |   ---   |
+ | 'NO_INFLATION'               |    0    |
+ | 'OBS_INFLATION'              |    1    |
+ | 'VARYING_SS_INFLATION'       |    2    |
+ | 'SINGLE_SS_INFLATION'        |    3    |
+ | 'RELAXATION_TO_PRIOR_SPREAD' |    4    |
+ | 'RTPS'                       |    4    |
+ | 'ENHANCED_SS_INFLATION'      |    5    |
+
+These two namelist options are equivalent:
+```
+inf_flavor     = 0,                     4
+inf_flavor     = 'NO_INFLATION',    'RTPS'
+```
 
 ## DART_LAB Matlab vs. Fortran
 
