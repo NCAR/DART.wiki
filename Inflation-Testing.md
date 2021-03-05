@@ -4,6 +4,19 @@ You need a case where we expect the inflation to do something. Since all the mod
 
 ## Fortran
 
+The following scripts/files can be used to exhaustively test all the inflation 
+algorithms that we support - as both prior and posterior inflation. At present,
+all tests are repeated on the Manhattan branch and the feature branch - but this
+requires two separate clones, and the `mkmf.template` file should be identical on
+both clones (each clone has one of the branches). The `test_inflation.csh` and 
+`CheckInflation.m` will require customization to reflect the location of your 
+DART branches.
+
+[obs_seq.out.inf_test](files/obs_seq.out.inf_test "obs_seq file that will cause inflation")
+[test_inflation.csh](files/test_inflation.csh "script that will run inflation tests")
+[CheckInflation.m](files/CheckInflation.m "Matlab script to check state-space inflation results")
+
+
 There is a duality between the inflation flavor specified as an integer and that specified by a string.
 
  |  character string            | integer |
