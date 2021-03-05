@@ -19,7 +19,7 @@ the data in DART observation sequence format ("obs_seq" format) can provide an e
 precomputed FO values which are then stored as metadata along with the standard observation
 information.
 
-At _filter_ runtime a namelist option (`use_precomputed_FOs_these_obs_types`) selects which
+A _filter_ runtime a namelist option (`use_precomputed_FOs_these_obs_types` in `obs_kind_nml`) selects which
 observation types should use these precomputed FO values instead of the values calculated by
 the DART forward operators.  Where the code would normally call the DART forward operator
 routine to compute the prior expected obs value from each ensemble member, it instead substitutes
