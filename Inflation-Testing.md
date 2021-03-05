@@ -12,9 +12,9 @@ both clones (each clone has one of the branches). The `test_inflation.csh` and
 `CheckInflation.m` will require customization to reflect the location of your 
 DART branches.
 
-[obs_seq.out.inf_test](files/obs_seq.out.inf_test "obs_seq file that will cause inflation")
-[test_inflation.csh](files/test_inflation.csh "script that will run inflation tests")
-[CheckInflation.m](files/CheckInflation.m "Matlab script to check state-space inflation results")
+ - [obs_seq.out.inf_test](files/obs_seq.out.inf_test "obs_seq file that will cause inflation")
+ - [test_inflation.csh](files/test_inflation.csh "script that will run inflation tests")
+ - [CheckInflation.m](files/CheckInflation.m "Matlab script to check state-space inflation results")
 
 
 There is a duality between the inflation flavor specified as an integer and that specified by a string.
