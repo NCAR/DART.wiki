@@ -147,3 +147,10 @@ script that contains the input necessary to compare the algorithms in
 have a namlist, this flag must be hand-edited and compiled in. This file will only 
 write out the file _once_ - the first time the `update_inflation()` function is called.
 
+Once `filter` has run, it creates a `inflation_input.m` file. Just leave it in the `lorenz_63/work/` directory.
+Since the intent is to directly call the (private) matlab function `update_inflate`, it is sufficient to
+```
+cd ../../../docs/DART_LAB/matlab/private
+matlab -nodesktop
+>> inflation_test
+```
