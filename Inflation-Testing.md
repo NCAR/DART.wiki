@@ -129,6 +129,8 @@ inflation are _**not**_ being tested.
 
 ### Overview
 
+Coming soon ....
+
 To test the reproducibility of the routines, it is necessary to provide identical 
 input to the functions. The strategy taken is to capture the _input to_ and 
 _results from_ the Fortran routine and write out a small file that can be read 
@@ -136,8 +138,6 @@ into Matlab. Since the algorithms in these routines are not aware of other spati
 locations, it is sufficient to test it with the input for one location (all 
 ensemble members and the observation and its variance, etc). These routines also 
 do not test the 'damping' of the inflation algorithms, so only 1 timestep is needed. 
-
-Coming soon ....
 
  - [input.nml.L63.inflationtest](files/input.nml.L63.inflationtest "L63 namelist for inflation algorithm comparison")
 
@@ -153,4 +153,10 @@ Since the intent is to directly call the (private) matlab function `update_infla
 cd ../../../docs/DART_LAB/matlab/private
 matlab -nodesktop
 >> inflation_test
+fortran inflation value, sd is 1.072872 0.600000
+matlab  inflation value, sd is 1.072872 0.600000
+>> 
 ```
+
+We are only testing inf_flavor 2 and 5, so the input.nml must be changed and repeated.
+The whole thing can be improved, but its a start.
