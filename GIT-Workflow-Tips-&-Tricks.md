@@ -37,21 +37,40 @@
     <td>Actually commits the files to your repo</td>
 </tr>
 <tr><td>git push [remote] [localbranch]:[destinationbranch]</td>
-    <td>If your local branch name is not the same as the destination branch name. If you have multiple repositories and each one has a master, it's hard to keep track. So my local branches have names like 'dev_master', or 'public_master' but the GitHub repo name is just 'master' because they are in different repositories. TMI?</td>
+    <td>If your local branch name is not the same as the destination branch name. If you have multiple repositories and each one has a master, it's hard to keep track. So my local branches have names like 'dev_main', or 'public_main' but the GitHub repo name is just 'main' because they are in different repositories. TMI?</td>
 <tr><td>git branch -rd [remotename]/[branch]</td>
-    <td>removes the 'remote-tracking' branch on your local git repository. This does nothing to the version on GitHub, nor to the _actual_ branchg on your local git repository.</td></tr>
+    <td>removes the 'remote-tracking' branch on your local git repository. This does nothing to the version on GitHub, nor to the _actual_ branch on your local git repository.</td></tr>
+<tr><td>git rev-parse --verify [branch] </td>
+    <td>returns the revision associated with [branch]</td>
+</tr>
+<tr><td>git rev-parse --verify [remotename]/[branch] </td>
+    <td>returns the revision associated with the <strong>local</strong> definition of [remotename]/[branch].
+        The local definition may be out-of-date relative to the definition of [branch] <strong>on</strong> the remote!</td>
+</tr>
+<tr><td>git branch -m [existingbranch] [newbranch] </td>
+    <td>renames branches</td>
+</tr>
+<tr><td>git branch -u [remotename]/[remotebranch] [branch] </td>
+    <td>makes [branch] a 'remote-tracking branch' which tracks the remote branch</td>
+</tr>
 </table>
+
 
 ## Differencing
 "port install diffuse" if you don't have it on your laptop,
-    "module load diffuse" on the supers
+    "module load diffuse" on the supers.
+**It is important to know that when you specify the revision as `origin/main` for example, it is referring to the LOCAL revision `origin/main`, _not_ the branch `main` on the GitHub remote named `origin`!** You must `git fetch origin` to update your local revision of `origin/main` if you want to difference your local repository with the content on GitHub.
 
 <table width=100%>
-<tr><td width=50%>git diff [file] origin/master</td>
-    <td>differences between your checked out version and your fork of the master</td>
+<tr><td width=50%>git fetch [remotename]</td>
+    <td>update the local git repository index (the set of revisions, not the working files) with the index on the remote (i.e. GitHub).
+        In the examples that follow, the [remotename] is either 'origin' or 'upstream' or ... </td>
 </tr>
-<tr><td>git diff --name-only upstream/master</td>
-    <td>list of files that are different on my current branch vs shared repo master</td>
+<tr><td width=50%>git diff origin/main -- [file]</td>
+    <td>differences between your local revision 'origin/main' and your version</td>
+</tr>
+<tr><td>git diff --name-only upstream/main</td>
+    <td>list of files that are different on my local branch vs. the _local_ index of what is on the remote repository branch 'main'</td>
 </tr>
 <tr><td>git diff --name-only [remotename]/[branch]</td>
     <td>list of files that are different on my branch vs some other remote branch</td>
@@ -80,7 +99,7 @@ The uses are fantastic (these are made-up examples):
 
 |    |    |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| gitdiff upstream/master                               | Show the differences in every local file (one after another) that is different from the upstream/master. The branch doesn't even have to be 'checked out'.                       | 
+| gitdiff upstream/main                                 | Show the differences in every local file (one after another) that is different from the upstream/main. The branch doesn't even have to be 'checked out'.                         | 
 | gitdiff f3e41b7c033 -- [whatever file is interesting] | Show difference in one file from some revision.              |
 | gitdiff Manhattan -- [whatever file is interesting]   | Same ... you can use branch names, lots of other choices     |
 | gitdiff Manhattan                                     | Show the differences in all files that differ from Manhattan |                     
@@ -111,14 +130,14 @@ These are straight from `man git-diff`
 ## Working with remotes
 ### How do you refer to remote repositories?
 
-We agreed to use the names _origin_ and _upstream_ the same way most other github users do.  We assume you have made a personal fork (the _origin_) of the DART_development repository (the _upstream_ repository), and then cloned the _origin_. The source of the clone is automatically added as the _origin_, but it is useful to also have a way to compare or pull from the _upstream_ repository. You will likely need to add a remote, both are shown for reference. Note that the syntax used above requires setting up SSH keys on GitHub, which greatly streamlines the day-to-day workflow by relieving the requirement to incessantly type passwords.
+We agreed to use the names _origin_ and _upstream_ the same way most other github users do.  We assume you have made a personal fork (the _origin_) of the DART repository (the _upstream_ repository), and then cloned the _origin_. The source of the clone is automatically added as the _origin_, but it is useful to also have a way to compare or pull from the _upstream_ repository. You will likely need to add a remote, both are shown for reference. Note that the syntax used above requires setting up SSH keys on GitHub, which greatly streamlines the day-to-day workflow by relieving the requirement to incessantly type passwords.
 
-`git remote add origin	 git@github.com:your_github_user_name/DART_development`  
-`git remote add upstream git@github.com:NCAR/DART_development`  
+`git remote add origin	 git@github.com:your_github_user_name/DART.git`  
+`git remote add upstream git@github.com:NCAR/DART.git`  
 
-You can add many remotes ... so if you want to compare your version with my version or maybe pull down my branch to test, you can do that too ... I can give you read permission on my repo.
+You can add many remotes ... so if you want to compare your version with my version or maybe pull down my branch to test, you can do that too ...
 
-`git remote add tim      git@github.com:timhoar/DART_development`  
+`git remote add tim      git@github.com:timhoar/DART.git`  
 
 To get the string to use for other remote repositories, go to github and click on the green 'Clone or download' button on the repo page you want to use, and have it show you the URL to copy and paste.
 
@@ -157,28 +176,28 @@ At some point, you get a bunch of branches from different remotes and you need t
 I found myself in this mess:
 
 ```
-0[1242] cisl-minnetonka:~/git/DART_public % git branch -a | grep master
-  clean_master
-+ dares_private_master
-* public_master
-  upstream_master
-  remotes/dares_private/master
-  remotes/my_private/master
-  remotes/origin/master
-  remotes/upstream/master
+0[1242] cisl-minnetonka:~/git/DART_public % git branch -a | grep main
+  clean_main
++ dares_private_main
+* public_main
+  upstream_main
+  remotes/dares_private/main
+  remotes/my_private/main
+  remotes/origin/main
+  remotes/upstream/main
 ```
 
 and wondered how do I know which branch is supposed to be tracking what remote?
 The good folks at Stackoverflow provided most of the answer:
 
 ```
-0[1243] cisl-minnetonka:~/git/DART_public % git branch -vv | grep clean_master
-  clean_master                6d344f7d0 [upstream/master: ahead 51, behind 36] Adding the content from public PR 56
+0[1243] cisl-minnetonka:~/git/DART_public % git branch -vv | grep clean_main
+  clean_main                6d344f7d0 [upstream/main: ahead 51, behind 36] Adding the content from public PR 56
 ```
 
 
 ***
-### Someone created a new branch and pushed it to the NCAR/DART_development repository.  How do I add it to my fork of the repo, and work on it on my laptop?
+### Someone created a new branch and pushed it to the NCAR/DART repository.  How do I add it to my clone of the repo, and work on it on my laptop?
 
 <table width=100%>
 <tr><td width=50%>git fetch [remotename]</td>
@@ -190,17 +209,19 @@ The good folks at Stackoverflow provided most of the answer:
 </table>
 
 ***
-### I made changes to my branch.  How do I get people to review the changes and add them to the main NCAR/DART_development repo?
+### I made changes to my branch.  How do I get people to review the changes and add them to the main NCAR/DART repo?
 
 Make sure your changes are pushed up to your fork of the repository.  (See command lines above for details on this.)  Then do this on the github web page:
 
-- go to the page for YOUR fork of DART_development
+- go to the page for YOUR fork of DART
 - create a pull request by clicking the 'create pull request' button
 - describe your changes
 - add reviewers
 - create the request
 - wait for people to comment. address the comments, either online or in person if discussion needed
-- when all reviewers have approved the changes, merge them into the NCAR/DART_development by clicking the green 'merge' button 
+- if you need to make changes, make them and test them on your local clone
+- when you are happy with the changes, simply push the (same) branch to your fork. The Pull Request is updated automatically.
+- when enough reviewers have approved the changes, someone on the DAReS team will merge them into the NCAR/DART by clicking the green 'merge' button 
 
 ***
 ### Recovering deleted files 
@@ -211,10 +232,10 @@ This only applies to files that were version-controlled. There are two scenarios
 #### If you used a UNIX command to remove the file or directory
 Recovering a deleted file or directory that was version-controlled is simple. In GIT-speak, this is simply 'discarding a change in the working directory'. Here is an example of how I deleted and then restored the file (it works equally well on directories):
 ```
-0[1090] cisl-minnetonka:~/git/DART_development % rm CHANGELOG.md
-0[1091] cisl-minnetonka:~/git/DART_development % git status -uno
-On branch master
-Your branch is ahead of 'upstream/master' by 3 commits.
+0[1090] cisl-minnetonka:~/git/DART % rm CHANGELOG.md
+0[1091] cisl-minnetonka:~/git/DART % git status -uno
+On branch main
+Your branch is ahead of 'upstream/main' by 3 commits.
   (use "git push" to publish your local commits)
 
 Changes not staged for commit:
@@ -223,14 +244,14 @@ Changes not staged for commit:
 	deleted:    CHANGELOG.md
 
 no changes added to commit (use "git add" and/or "git commit -a")
-0[1092] cisl-minnetonka:~/git/DART_development % git restore CHANGELOG.md
-0[1093] cisl-minnetonka:~/git/DART_development % git status -uno
-On branch master
-Your branch is ahead of 'upstream/master' by 3 commits.
+0[1092] cisl-minnetonka:~/git/DART % git restore CHANGELOG.md
+0[1093] cisl-minnetonka:~/git/DART % git status -uno
+On branch main
+Your branch is ahead of 'upstream/main' by 3 commits.
   (use "git push" to publish your local commits)
 
 nothing to commit (use -u to show untracked files)
-0[1094] cisl-minnetonka:~/git/DART_development % 
+0[1094] cisl-minnetonka:~/git/DART % 
 ```
 Please note that somewhere between git v 1.21 and 1.25, the `restore` command was introduced.
 If `restore` does not work for you, `git checkout -- <filename>` should do the trick. Git will actually
@@ -298,11 +319,19 @@ It is possible to combine these two steps into a single git command, which is ca
 <tr><td> git merge -s recursive -Xpatience [remote]/[branch]</td></tr>
 </table>
 
+Keeping track of which files have been flagged as in 'conflict' is facilitated by a nice git alias
+(which you only need to do once, from anywhere):
+
+```
+git config --global alias.conflicts 'diff --name-only --diff-filter=U'
+```
+
+Once you create the alias, a simple `git conflicts` will let you know which files are in conflict.
+
 ***
 ### Merging branches
 In the case of a conflict, you may need some (or a lot) of additional work to get your changes integrated with the repository. This section details the commands necessary for this.
 
-**It is strongly recommended to capture STDOUT and STDERR so you can figure out which files were conflicted.**\
 You can use any of the diff algorithms as the value of the '-X'.\
 I don't feel like I've been particularly successful resolving conflicts.\
 I don't know how to configure GitHub to use a specific one ...
@@ -395,7 +424,7 @@ remote: Total 148 (delta 81), reused 0 (delta 0)
 Receiving objects: 100% (148/148), 83.83 MiB | 11.77 MiB/s, done.
 Resolving deltas: 100% (81/81), completed with 5 local objects.
 From https://git.ucar.edu/dares-group
-   23623ee..b298580  master     -> origin/master
+   23623ee..b298580  main     -> origin/main
 Merge made by the 'recursive' strategy.
 ...
 ```
@@ -447,9 +476,9 @@ and then cloned your repository to some machine. Your repository on GitHub will 
 * people relent, resolve the comments, and approve the pull request
 * someone with write/admin privileges merges the pull request.
 
-Good practice dictates that the stuff to share is on a branch that has a different name than 'master'.
-There is no real difference between any of the branches, and there is nothing special about 'master'
-other than we will ultimately use it to consolidate all the code we want to use as the basis for the next release. We keep 'master' current and well-tested. It is a good idea to keep your development branches consistent with 'master'. Any tagged release will get bugfixed, but that's all.
+Good practice dictates that the stuff to share is on a branch that has a different name than 'main'.
+There is no real difference between any of the branches, and there is nothing special about 'main'
+other than we will ultimately use it to consolidate all the code we want to use as the basis for the next release. We keep 'main' current and well-tested. It is a good idea to keep your development branches consistent with 'main'. Any tagged release will get bugfixed, but that's all.
 
 Back to pull requests.
 1. Create a temporary branch with a short name that captures something about what your branch does. It is a good idea to create a new branch rather than use your existing development branch for reasons that may become apparent later.
@@ -477,7 +506,7 @@ creating a temporary branch. Your development work can continue and if you need 
 
 If you have been asked to review a pull request, it may be necessary to actually run and test someone's request.
 If you have write access to the repository that will ultimately be modified, the GitHub 'conversation' view will have a subtle link to the 'command line instructions' next to the big green 'Merge pull request' button. The link will provide explicit instructions with actual repository and branch names. Nice. Be aware that they also provide instructions ('Step 2') on how to make changes and 'update on GitHub'. If you choose to perform their
-last step: `git push [remote] master`; you are actually **merging and closing** the pull request!
+last step: `git push [remote] main`; you are actually **merging and closing** the pull request!
 
 If you have read access to the requestor's GitHub repository, you can pull a copy of that branch and test it.
 As always, things go smoother if you have all your modifications committed or stashed. The process is something like:
