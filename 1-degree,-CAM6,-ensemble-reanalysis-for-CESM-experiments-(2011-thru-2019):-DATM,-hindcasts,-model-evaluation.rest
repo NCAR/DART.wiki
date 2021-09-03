@@ -319,3 +319,13 @@ Jeff Anderson notes:
   This is the CMIP6 model configuration, so you can also get access to samples
   from the model's climatological attractor, unconstrained by atmospheric observations,
   from an identical model for any of the CMIP6 forcing experiments.
+
+People Interested in Additional Years of Data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* ________  U. Utah (for forcing CLM)
+* Yonghan Choi, KPRI (Arctic forecasting and DA)
+* Bill Lipscomb, NCAR (forcing land ice model)
+* Xueli Hou? (forcing CLM)
+* Faycal Iamraoui (PostDoc at Harvard University)
+* ESP; SMYLE? (first phase finished before more years could be available)
+* Chris Riedel? (forcing CICE assimilations)
