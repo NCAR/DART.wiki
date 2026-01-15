@@ -2,8 +2,8 @@
 Overview of data sets 
 ========================
 This page describes the data sets available in
-   https://rda.ucar.edu/datasets/ds345.0
-Register if you need to, then "Go to" 345.0.  Then the "Data Access" tab.
+   https://gdex.ucar.edu/datasets/d345000/
+Register if you need to, then "Go to" 345000  Then the "Data Access" tab.
 
 They are the result of a multiyear ensemble reanalysis using
 DART_ as the assimilation software to assimilate several million observations_ 
